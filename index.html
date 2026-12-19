@@ -35,14 +35,14 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Khung Sơ đồ Phả hệ */
+    /* Khung Sơ đồ Phả hệ - nền trắng hoa văn truyền thống mờ */
     .tree-canvas-wrapper {
       overflow: hidden;
       cursor: grab;
       touch-action: none;
-      background-color: #ffffff;
-      background-image: radial-gradient(#a7f3d0 1.4px, transparent 1.4px);
-      background-size: 24px 24px;
+      background-color: #fbfdfb;
+      background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23059669' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M32 22 L32 42 M22 32 L42 32'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 64px 64px;
     }
     .tree-canvas-wrapper:active { cursor: grabbing; }
 
@@ -61,6 +61,7 @@
       align-items: center;
       gap: 24px;
       min-width: max-content;
+      padding-top: 52px;
     }
     .couple-box {
       position: relative;
@@ -71,6 +72,46 @@
       border-radius: 24px;
       background: rgba(209, 250, 229, 0.45);
       border: 1.5px dashed rgba(5, 150, 105, 0.35);
+    }
+    /* Cấu trúc cây phân cấp chuẩn (Top-Down Hierarchical Tree) */
+    .ft-root-forest {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 64px;
+      padding-top: 12px;
+    }
+    .ft-branch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 56px;
+      position: relative;
+    }
+    .ft-unit-anchor {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .ft-gen-pill {
+      margin-bottom: 6px;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+    .ft-children-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 32px;
+      position: relative;
     }
     .heart-badge {
       width: 32px;
@@ -109,8 +150,8 @@
   <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 h-16 md:h-20 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('timeline')">
-        <div class="w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-warm-600 text-white flex items-center justify-center shadow-md">
-          <span class="text-2xl leading-none select-none" aria-hidden="true">🏡</span>
+        <div class="w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-white border border-emerald-100 flex items-center justify-center shadow-md overflow-hidden p-1">
+          <img src="home.png" alt="Nhà Mình" class="w-full h-full object-contain">
         </div>
         <div>
           <h1 class="text-xl md:text-2xl font-extrabold text-ink tracking-tight leading-none">Nhà Mình</h1>
@@ -120,19 +161,19 @@
 
       <nav class="hidden md:flex items-center gap-2 bg-emerald-100/70 p-1.5 rounded-2xl border border-emerald-200/80">
         <button onclick="switchTab('timeline')" id="desk-tab-timeline" class="desk-nav-btn px-5 py-2.5 rounded-xl text-base font-bold transition-all min-h-[48px] flex items-center gap-2">
-          <span class="text-xl leading-none" aria-hidden="true">🖼️</span>
+          <img src="family.png" alt="Ảnh Gia Đình" class="w-6 h-6 object-contain">
           Ảnh Gia Đình
         </button>
         <button onclick="switchTab('babies')" id="desk-tab-babies" class="desk-nav-btn px-5 py-2.5 rounded-xl text-base font-bold transition-all min-h-[48px] flex items-center gap-2">
-          <span class="text-xl leading-none" aria-hidden="true">👶</span>
+          <img src="baby.png" alt="Ảnh Em Bé" class="w-6 h-6 object-contain">
           Ảnh Em Bé
         </button>
         <button onclick="switchTab('albums')" id="desk-tab-albums" class="desk-nav-btn px-5 py-2.5 rounded-xl text-base font-bold transition-all min-h-[48px] flex items-center gap-2">
-          <span class="text-xl leading-none" aria-hidden="true">📚</span>
+          <img src="album.jfif" alt="Album" class="w-6 h-6 object-contain rounded">
           Album
         </button>
         <button onclick="switchTab('tree')" id="desk-tab-tree" class="desk-nav-btn px-5 py-2.5 rounded-xl text-base font-bold transition-all min-h-[48px] flex items-center gap-2">
-          <span class="text-xl leading-none" aria-hidden="true">🌳</span>
+          <img src="genealogy.jpg" alt="Gia Phả" class="w-6 h-6 object-contain rounded">
           Gia Phả
         </button>
       </nav>
@@ -216,7 +257,7 @@
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
           <h2 class="text-2xl md:text-3xl font-extrabold text-ink">Sơ Đồ Phả Hệ Gia Đình</h2>
-          <p class="text-base text-stone-600 mt-1">Cấu trúc 6 đời trực quan: <span class="text-rose-600 font-bold">❤ Vợ/Chồng</span> • <span class="text-rose-600 font-bold">↓ Con cái</span> • Bấm vào từng người để sửa hoặc thêm mối quan hệ.</p>
+          <p class="text-base text-stone-600 mt-1"><span class="text-rose-600 font-bold">❤ Vợ/Chồng</span> • <span class="text-rose-600 font-bold">↓ Con cái</span> • Bấm vào từng người để xem thông tin &amp; chỉnh sửa.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex items-center gap-1 bg-white p-1.5 rounded-2xl border border-stone-200 shadow-sm">
@@ -242,7 +283,7 @@
           </div>
         </div>
         <div class="pointer-events-none absolute bottom-3.5 left-1/2 -translate-x-1/2 bg-ink/85 backdrop-blur text-white text-xs sm:text-sm font-medium px-4 py-2 rounded-full whitespace-nowrap shadow">
-          Kéo trượt • Chụm 2 ngón để thu phóng • Bấm thẻ để sửa
+          Kéo trượt • Chụm 2 ngón để thu phóng • Bấm thẻ để xem
         </div>
       </div>
     </section>
@@ -252,11 +293,11 @@
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-emerald-100 shadow-[0_-4px_20px_rgba(5,150,105,0.08)] px-1 pb-safe">
     <div class="grid grid-cols-5 items-center h-20">
       <button onclick="switchTab('timeline')" id="mob-tab-timeline" class="mob-nav-btn flex flex-col items-center justify-center h-full gap-1 text-stone-500">
-        <span class="text-2xl leading-none" aria-hidden="true">🖼️</span>
+        <img src="family.png" alt="Gia Đình" class="w-7 h-7 object-contain">
         <span class="text-[11px] font-bold">Gia Đình</span>
       </button>
       <button onclick="switchTab('babies')" id="mob-tab-babies" class="mob-nav-btn flex flex-col items-center justify-center h-full gap-1 text-stone-500">
-        <span class="text-2xl leading-none" aria-hidden="true">👶</span>
+        <img src="baby.png" alt="Em Bé" class="w-7 h-7 object-contain">
         <span class="text-[11px] font-bold">Em Bé</span>
       </button>
       <button onclick="openUploadModal()" class="flex flex-col items-center justify-center -mt-6">
@@ -266,11 +307,11 @@
         <span class="text-[11px] font-bold text-warm-700 mt-1">Tải ảnh</span>
       </button>
       <button onclick="switchTab('albums')" id="mob-tab-albums" class="mob-nav-btn flex flex-col items-center justify-center h-full gap-1 text-stone-500">
-        <span class="text-2xl leading-none" aria-hidden="true">📚</span>
+        <img src="album.jfif" alt="Album" class="w-7 h-7 object-contain rounded">
         <span class="text-[11px] font-bold">Album</span>
       </button>
       <button onclick="switchTab('tree')" id="mob-tab-tree" class="mob-nav-btn flex flex-col items-center justify-center h-full gap-1 text-stone-500">
-        <span class="text-2xl leading-none" aria-hidden="true">🌳</span>
+        <img src="genealogy.jpg" alt="Gia Phả" class="w-7 h-7 object-contain rounded">
         <span class="text-[11px] font-bold">Gia Phả</span>
       </button>
     </div>
@@ -281,7 +322,7 @@
     <div class="flex items-center justify-between p-4 text-white bg-gradient-to-b from-black/80 to-transparent">
       <div class="min-w-0 pr-3">
         <p id="lb-title" class="text-base md:text-lg font-bold truncate">Tiêu đề ảnh</p>
-        <p id="lb-meta" class="text-xs md:text-sm text-stone-300 font-medium">4032 x 3024 px • 4.2 MB (Ảnh gốc)</p>
+        <p id="lb-meta" class="hidden text-xs md:text-sm text-stone-300 font-medium"></p>
       </div>
       <button onclick="closeLightbox()" class="w-12 h-12 rounded-2xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -302,9 +343,9 @@
         <button id="lb-delete-btn" onclick="deleteCurrentLightboxPhoto()" class="hidden flex-1 sm:flex-none flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-base px-5 py-3.5 rounded-2xl shadow-lg min-h-[52px]">
           Xóa ảnh này
         </button>
-        <button onclick="downloadCurrentOriginal()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-leaf-600 hover:bg-leaf-700 text-white font-bold text-base px-6 py-3.5 rounded-2xl shadow-lg min-h-[52px]">
+        <button onclick="downloadCurrentOriginal()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 bg-leaf-600 hover:bg-leaf-700 text-white font-bold text-base px-5 py-3.5 rounded-2xl shadow-lg min-h-[52px]">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-          Tải ảnh gốc về máy
+          Tải ảnh này
         </button>
       </div>
     </div>
@@ -316,7 +357,7 @@
       <div class="flex items-center justify-between px-5 py-4 border-b border-stone-200 bg-white">
         <div>
           <h3 id="upload-modal-title" class="text-xl font-extrabold text-ink">Tải Ảnh Gốc Lên Nhà Mình</h3>
-          <p class="text-sm text-leaf-700 font-semibold">Giữ nguyên 100% chất lượng gốc, không nén</p>
+          <p class="text-sm text-leaf-700 font-semibold">Giữ nguyên chất lượng cao, lưu trực tiếp lên R2</p>
         </div>
         <button onclick="closeUploadModal()" class="w-11 h-11 rounded-2xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-ink">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -333,6 +374,37 @@
             <p class="text-sm text-stone-500 mt-1">Có thể chọn nhiều ảnh cùng lúc (JPG, PNG, HEIC...)</p>
           </label>
           <div id="upload-preview-list" class="mt-3 space-y-2"></div>
+          <!-- Thanh tiến độ upload hàng loạt -->
+          <div id="upload-progress-box" class="hidden mt-3 bg-white rounded-2xl border border-emerald-200 p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-sm font-bold text-ink">
+              <span id="upload-progress-text">Đang chuẩn bị...</span>
+              <span id="upload-progress-percent" class="text-warm-700">0%</span>
+            </div>
+            <div class="w-full h-3 bg-stone-200 rounded-full overflow-hidden">
+              <div id="upload-progress-bar" class="h-full bg-leaf-600 transition-all duration-200 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Tùy chọn nén ảnh / đổi định dạng -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-sm font-bold text-ink">Tối ưu ảnh trước khi tải lên</label>
+            <span class="text-xs font-semibold text-leaf-700 bg-leaf-50 px-2 py-0.5 rounded-full">Giữ chất lượng cao</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">Định dạng lưu</label>
+              <select id="upload-opt-format" onchange="reprocessUploadFiles()" class="w-full p-2.5 rounded-xl border border-stone-300 bg-cream text-sm font-semibold min-h-[42px]">
+                <option value="image/webp" selected>WebP (Nhẹ nhất, rất nét)</option>
+                <option value="image/jpeg">JPEG (Tương thích mọi máy)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">Chất lượng ảnh: <span id="upload-opt-quality-label" class="text-warm-700">88%</span></label>
+              <input type="range" id="upload-opt-quality" min="0.7" max="0.98" step="0.02" value="0.88" oninput="document.getElementById('upload-opt-quality-label').textContent = Math.round(this.value * 100) + '%'" onchange="reprocessUploadFiles()" class="w-full h-2 mt-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-warm-600">
+            </div>
+          </div>
+          <p class="text-xs text-stone-500">WebP/JPEG ở mức 85%–92% thường giảm 40%–70% dung lượng mà mắt thường vẫn thấy rất sắc nét.</p>
         </div>
         <div>
           <label class="block text-base font-bold text-ink mb-2">Lưu ảnh vào mục nào?</label>
@@ -348,7 +420,6 @@
           </div>
         </div>
 
-        <!-- Chọn tạo sự kiện mới hoặc thêm vào sự kiện đang có -->
         <div id="upload-timeline-mode-box" class="space-y-3">
           <div class="grid grid-cols-2 gap-2.5">
             <label class="flex items-center gap-2 p-3 rounded-2xl border border-stone-200 bg-white cursor-pointer has-[:checked]:border-warm-600 has-[:checked]:bg-warm-50">
@@ -401,7 +472,7 @@
             <textarea id="upload-caption" rows="2" placeholder="Viết vài dòng kỷ niệm để sau này xem lại..." class="w-full p-3.5 rounded-2xl border border-stone-300 bg-white text-base"></textarea>
           </div>
         </div>
-        <button type="submit" class="w-full bg-warm-600 hover:bg-warm-700 active:scale-[0.98] text-white font-extrabold text-lg py-4 rounded-2xl shadow-lg min-h-[56px] transition-all">
+        <button type="submit" id="upload-submit-btn" class="w-full bg-warm-600 hover:bg-warm-700 active:scale-[0.98] text-white font-extrabold text-lg py-4 rounded-2xl shadow-lg min-h-[56px] transition-all">
           Lưu ảnh gốc lên ngay
         </button>
       </form>
@@ -439,7 +510,6 @@
           <label class="block text-sm font-bold text-stone-700 mb-1">Ghi chú / Lời nhắn</label>
           <textarea id="ep-caption" rows="2" class="w-full p-3.5 rounded-2xl border border-stone-300 bg-white text-base"></textarea>
         </div>
-
         <div class="space-y-2 border-t border-stone-200 pt-3">
           <div class="flex items-center justify-between gap-2">
             <label class="text-sm font-bold text-stone-700">Hình ảnh trong sự kiện</label>
@@ -450,9 +520,8 @@
           </div>
           <div id="ep-photos-list" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
         </div>
-
         <div class="flex gap-3 pt-2">
-          <button type="submit" class="flex-1 bg-warm-600 hover:bg-warm-700 text-white font-bold text-base py-3.5 rounded-2xl min-h-[50px] shadow">Lưu thay đổi</button>
+          <button type="submit" id="ep-submit-btn" class="flex-1 bg-warm-600 hover:bg-warm-700 text-white font-bold text-base py-3.5 rounded-2xl min-h-[50px] shadow">Lưu thay đổi</button>
           <button type="button" onclick="closeEditPostModal()" class="px-5 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-base py-3.5 rounded-2xl min-h-[50px]">Đóng</button>
         </div>
       </form>
@@ -555,11 +624,46 @@
   <div id="member-modal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="animate-modal bg-cream w-full sm:max-w-xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b border-stone-200 bg-white">
-        <h3 id="mm-modal-title" class="text-xl font-extrabold text-ink">Chỉnh Sửa Thành Viên</h3>
+        <h3 id="mm-modal-title" class="text-xl font-extrabold text-ink">Thông Tin Thành Viên</h3>
         <button onclick="closeMemberModal()" class="w-11 h-11 rounded-2xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-ink font-bold">✕</button>
       </div>
       <div class="p-5 overflow-y-auto space-y-5">
-        <form id="member-edit-form" onsubmit="handleSaveMember(event)" class="space-y-4">
+        <!-- Chế độ XEM thông tin cơ bản (ai cũng xem được) -->
+        <div id="member-view-panel" class="space-y-4">
+          <div class="flex items-center gap-4">
+            <img id="mv-avatar" src="" alt="Avatar" class="w-20 h-20 rounded-full object-cover border-4 border-warm-100 shadow shrink-0">
+            <div class="min-w-0">
+              <p id="mv-role-badge" class="inline-block px-3 py-1 rounded-full bg-warm-100 text-warm-700 text-sm font-bold mb-1">Vai vế</p>
+              <h4 id="mv-name" class="text-2xl font-extrabold text-ink leading-tight">Tên thành viên</h4>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-stone-200 p-4 space-y-3 text-base">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-stone-500 font-semibold">Năm sinh</span>
+              <span id="mv-years" class="font-bold text-ink text-right">--</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 border-t border-stone-100 pt-3">
+              <span class="text-stone-500 font-semibold">Số điện thoại</span>
+              <span id="mv-phone" class="font-bold text-ink text-right">Chưa cập nhật</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 border-t border-stone-100 pt-3">
+              <span class="text-stone-500 font-semibold">Địa chỉ email</span>
+              <span id="mv-email" class="font-bold text-ink text-right break-all">Chưa cập nhật</span>
+            </div>
+          </div>
+
+          <div class="flex gap-3 pt-1">
+            <button type="button" id="mv-edit-btn" onclick="switchMemberModalToEdit()" class="flex-1 bg-warm-600 hover:bg-warm-700 text-white font-bold text-base py-3.5 rounded-2xl min-h-[50px] shadow">
+              ✏️ Chỉnh sửa thông tin
+            </button>
+            <button type="button" onclick="closeMemberModal()" class="px-5 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-base py-3.5 rounded-2xl min-h-[50px]">Đóng</button>
+          </div>
+          <p id="mv-login-hint" class="hidden text-xs text-center text-stone-500 font-medium">Bạn đang xem ở chế độ khách. Đăng nhập để chỉnh sửa thông tin thành viên.</p>
+        </div>
+
+        <!-- Chế độ CHỈNH SỬA (dành cho thành viên đã đăng nhập) -->
+        <form id="member-edit-form" onsubmit="handleSaveMember(event)" class="hidden space-y-4">
           <div class="flex items-center gap-4">
             <img id="mm-avatar-preview" src="" class="w-20 h-20 rounded-full object-cover border-4 border-warm-100 shadow shrink-0">
             <div class="space-y-1.5">
@@ -597,8 +701,8 @@
               </select>
             </div>
             <div>
-              <label class="block text-sm font-bold text-stone-700 mb-1">Năm sinh (mất)</label>
-              <input type="text" id="mm-years" required placeholder="1954" class="w-full p-3.5 rounded-2xl border border-stone-300 bg-white text-base min-h-[48px]">
+              <label class="block text-sm font-bold text-stone-700 mb-1">Năm sinh</label>
+              <input type="text" id="mm-years" required placeholder="1954 hoặc 1920 - 1998" class="w-full p-3.5 rounded-2xl border border-stone-300 bg-white text-base min-h-[48px]">
             </div>
           </div>
 
@@ -613,9 +717,15 @@
             </div>
           </div>
 
-          <div>
-            <label class="block text-sm font-bold text-stone-700 mb-1">Số điện thoại</label>
-            <input type="tel" id="mm-bio" placeholder="Ví dụ: 0901 234 567" class="w-full p-3.5 rounded-2xl border border-stone-300 bg-white text-base min-h-[48px]">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-sm font-bold text-stone-700 mb-1">Số điện thoại</label>
+              <input type="tel" id="mm-bio" placeholder="Ví dụ: 0901 234 567" class="w-full p-3.5 rounded-2xl border border-stone-300 bg-white text-base min-h-[48px]">
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-stone-700 mb-1">Địa chỉ email</label>
+              <input type="email" id="mm-email" placeholder="Ví dụ: ten@gmail.com" class="w-full p-3.5 rounded-2xl border border-stone-300 bg-white text-base min-h-[48px]">
+            </div>
           </div>
 
           <div class="flex flex-wrap gap-3 pt-1">
@@ -625,7 +735,7 @@
         </form>
 
         <!-- Quản lý mối quan hệ thêm nhanh -->
-        <div id="mm-quick-rel-box" class="border-t border-stone-200 pt-4 space-y-2.5">
+        <div id="mm-quick-rel-box" class="hidden border-t border-stone-200 pt-4 space-y-2.5">
           <p class="text-sm font-bold text-stone-600">Thêm nhanh người thân liên kết với thành viên này:</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <button type="button" onclick="quickAddRelative('spouse')" class="bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 font-bold text-sm py-3 px-2 rounded-2xl min-h-[48px]">+ Vợ/Chồng (❤)</button>
@@ -637,7 +747,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL XÁC NHẬN (KHÔNG DÙNG CONFIRM/ALERT) ==================== -->
+  <!-- ==================== MODAL XÁC NHẬN ==================== -->
   <div id="confirm-modal" class="hidden fixed inset-0 z-[70] bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="animate-modal bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-5 text-center">
       <h4 id="confirm-title" class="text-xl font-extrabold text-ink">Xác nhận thao tác</h4>
@@ -649,7 +759,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL CĂN CHỈNH ẢNH ĐẠI DIỆN (AVATAR CROPPER) ==================== -->
+  <!-- ==================== MODAL CĂN CHỈNH ẢNH ĐẠI DIỆN ==================== -->
   <div id="avatar-crop-modal" class="hidden fixed inset-0 z-[75] bg-ink/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="animate-modal bg-cream w-full max-w-md rounded-3xl shadow-2xl overflow-hidden flex flex-col">
       <div class="flex items-center justify-between px-5 py-4 border-b border-stone-200 bg-white">
@@ -709,43 +819,43 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL ĐĂNG NHẬP BẰNG SỐ ĐIỆN THOẠI & OTP ==================== -->
+  <!-- ==================== MODAL ĐĂNG NHẬP BẰNG SĐT HOẶC EMAIL + OTP GỬI VỀ EMAIL ==================== -->
   <div id="login-modal" class="hidden fixed inset-0 z-[75] bg-ink/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="animate-modal bg-cream w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b border-stone-200 bg-white">
         <div>
           <h3 class="text-xl font-extrabold text-ink">Vào Nhà Mình</h3>
-          <p class="text-sm text-stone-500 font-medium">Dùng số điện thoại &amp; mã OTP</p>
+          <p class="text-sm text-stone-500 font-medium">Số điện thoại hoặc Email • OTP gửi về Email</p>
         </div>
         <button type="button" onclick="closeLoginModal()" class="w-10 h-10 rounded-xl bg-stone-100 hover:bg-stone-200 flex items-center justify-center font-bold">✕</button>
       </div>
 
       <div class="p-5 space-y-4">
-        <!-- Bước 1: Nhập số điện thoại -->
-        <form id="login-step-phone" onsubmit="handleRequestOtp(event)" class="space-y-4">
+        <!-- Bước 1: Nhập SĐT hoặc Email -->
+        <form id="login-step-identifier" onsubmit="handleRequestOtp(event)" class="space-y-4">
           <div>
-            <label class="block text-sm font-bold text-stone-700 mb-1.5">Số điện thoại của bạn</label>
-            <input type="tel" id="login-phone-input" required placeholder="Ví dụ: 0901 234 567" class="w-full p-3.5 rounded-2xl border border-stone-300 bg-white text-lg font-semibold min-h-[52px]">
-            <p class="text-xs text-stone-500 mt-1.5">Nếu số điện thoại trùng với thành viên trong <strong>Cây Gia Phả</strong>, tên tài khoản sẽ tự động hiển thị đúng Họ và Tên.</p>
+            <label class="block text-sm font-bold text-stone-700 mb-1.5">Số điện thoại hoặc Email đã khai báo</label>
+            <input type="text" id="login-identifier-input" required placeholder="Ví dụ: 0388874784 hoặc ten@gmail.com" class="w-full p-3.5 rounded-2xl border border-stone-300 bg-white text-base font-semibold min-h-[52px]">
+            <p class="text-xs text-stone-500 mt-1.5">Nếu trùng khớp với thành viên trong <strong>Cây Gia Phả</strong>, mã OTP 6 số sẽ được gửi về <strong>Email đã khai báo</strong> và tên tài khoản sẽ hiển thị đúng <strong>tên thật</strong> của bạn.</p>
           </div>
-          <button type="submit" class="w-full bg-warm-600 hover:bg-warm-700 text-white font-extrabold text-base py-3.5 rounded-2xl shadow-md min-h-[52px]">
-            Gửi mã OTP
+          <button type="submit" id="login-request-btn" class="w-full bg-warm-600 hover:bg-warm-700 text-white font-extrabold text-base py-3.5 rounded-2xl shadow-md min-h-[52px]">
+            Gửi mã OTP về Email
           </button>
         </form>
 
         <!-- Bước 2: Nhập mã OTP -->
         <form id="login-step-otp" onsubmit="handleVerifyOtp(event)" class="hidden space-y-4">
           <div class="bg-leaf-50 border border-leaf-200 rounded-2xl p-3.5 text-sm text-leaf-800">
-            <p class="font-bold">Mã OTP 6 số đã được gửi qua SMS đến <span id="otp-sent-phone"></span></p>
-            <p class="mt-1 text-xs text-leaf-700">Vui lòng kiểm tra tin nhắn điện thoại của bạn (hiệu lực 5 phút).</p>
+            <p class="font-bold">Mã OTP 6 số đã được gửi tới Email <span id="otp-sent-email"></span></p>
+            <p class="mt-1 text-xs text-leaf-700">Thành viên: <strong id="otp-sent-name"></strong> • Vui lòng kiểm tra hộp thư (kể cả mục Spam/Quảng cáo).</p>
           </div>
           <div>
             <label class="block text-sm font-bold text-stone-700 mb-1.5">Nhập mã OTP (6 số)</label>
             <input type="text" id="login-otp-input" inputmode="numeric" maxlength="6" required placeholder="Nhập 6 số OTP" class="w-full p-3.5 rounded-2xl border border-stone-300 bg-white text-center text-2xl font-extrabold tracking-[0.4em] min-h-[54px]">
           </div>
           <div class="flex gap-2.5">
-            <button type="button" onclick="backToPhoneStep()" class="px-4 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-base py-3.5 rounded-2xl min-h-[52px]">Đổi SĐT</button>
-            <button type="submit" class="flex-1 bg-leaf-600 hover:bg-leaf-700 text-white font-extrabold text-base py-3.5 rounded-2xl shadow-md min-h-[52px]">Xác nhận đăng nhập</button>
+            <button type="button" onclick="backToIdentifierStep()" class="px-4 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-base py-3.5 rounded-2xl min-h-[52px]">Đổi lại</button>
+            <button type="submit" id="login-verify-btn" class="flex-1 bg-leaf-600 hover:bg-leaf-700 text-white font-extrabold text-base py-3.5 rounded-2xl shadow-md min-h-[52px]">Xác nhận đăng nhập</button>
           </div>
         </form>
       </div>
@@ -761,6 +871,16 @@
 
     // ==================== KẾT NỐI CLOUDFLARE WORKER API (D1 + R2) ====================
     const API_BASE_URL = 'https://nhaminh-family-api.daiduong333.workers.dev';
+    let pendingCloudSyncs = 0;
+
+    // Cảnh báo người dùng nếu lỡ reload hoặc đóng tab khi đang đồng bộ dữ liệu lên máy chủ
+    window.addEventListener('beforeunload', (e) => {
+      if (pendingCloudSyncs > 0) {
+        e.preventDefault();
+        e.returnValue = 'Dữ liệu đang được lưu lên máy chủ. Vui lòng đợi vài giây trước khi tải lại trang.';
+        return e.returnValue;
+      }
+    });
 
     async function apiFetch(path, options = {}) {
       if (!API_BASE_URL) return null;
@@ -777,76 +897,283 @@
       return res.json();
     }
 
+    // Chuyển ảnh base64 (data URL) thành Blob và tải thẳng lên Cloudflare R2
+    async function uploadDataUrlToR2(dataUrl, fileName = 'photo.webp') {
+      if (!dataUrl || !dataUrl.startsWith('data:image/')) return dataUrl;
+      const res = await fetch(dataUrl);
+      const blob = await res.blob();
+      return uploadBlobToR2(blob, fileName);
+    }
+
+    // Upload trực tiếp Blob nhị phân lên R2 (có tự động retry 2 lần nếu mạng yếu)
+    async function uploadBlobToR2(blob, fileName = 'photo.webp', retries = 2) {
+      const formData = new FormData();
+      formData.append('file', blob, fileName);
+      let lastErr = null;
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const uploaded = await apiFetch('/api/upload', {
+            method: 'POST',
+            body: formData
+          });
+          if (uploaded?.url) return uploaded.url;
+          throw new Error('Máy chủ không trả về URL ảnh.');
+        } catch (err) {
+          lastErr = err;
+          if (attempt < retries) {
+            await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
+          }
+        }
+      }
+      throw lastErr || new Error('Lỗi tải ảnh lên R2');
+    }
+
+    // Nén & upload song song nhiều ảnh (mặc định 4 luồng cùng lúc) giúp tiết kiệm RAM & nhanh gấp 4-5 lần
+    async function compressAndUploadFilesParallel(files, options = {}) {
+      const {
+        format = 'image/webp',
+        quality = 0.85,
+        maxEdge = 1600,
+        concurrency = 4,
+        onProgress = null
+      } = options;
+      const list = Array.from(files || []);
+      if (!list.length) return [];
+      const results = new Array(list.length);
+      let done = 0;
+      let cursor = 0;
+
+      async function worker() {
+        while (cursor < list.length) {
+          const idx = cursor++;
+          const file = list[idx];
+          const optimized = await optimizeImageFileToBlob(file, format, quality, maxEdge);
+          const url = await uploadBlobToR2(optimized.blob, optimized.name);
+          results[idx] = {
+            url,
+            res: optimized.res,
+            size: optimized.size,
+            origSize: optimized.origSize,
+            newSize: optimized.newSize,
+            name: optimized.name
+          };
+          done++;
+          if (typeof onProgress === 'function') onProgress(done, list.length);
+        }
+      }
+
+      const poolSize = Math.min(concurrency, list.length);
+      await Promise.all(Array.from({ length: poolSize }, () => worker()));
+      return results;
+    }
+
+    // Thuật toán nén ảnh mới: dùng createImageBitmap + canvas.toBlob (không tạo chuỗi Base64 khổng lồ)
+    async function optimizeImageFileToBlob(file, format = 'image/webp', quality = 0.85, maxEdge = 1600) {
+      const targetFormat = format === 'image/jpeg' ? 'image/jpeg' : 'image/webp';
+      let imgSource = null;
+      let srcW = 0;
+      let srcH = 0;
+
+      if (typeof createImageBitmap === 'function') {
+        try {
+          const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+          imgSource = bitmap;
+          srcW = bitmap.width;
+          srcH = bitmap.height;
+        } catch (e) {
+          // Fallback sang Image nếu trình duyệt cũ không hỗ trợ
+        }
+      }
+
+      if (!imgSource) {
+        const objUrl = URL.createObjectURL(file);
+        try {
+          imgSource = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error(`Không đọc được ảnh "${file.name}"`));
+            img.src = objUrl;
+          });
+          srcW = imgSource.naturalWidth;
+          srcH = imgSource.naturalHeight;
+        } finally {
+          URL.revokeObjectURL(objUrl);
+        }
+      }
+
+      let targetW = srcW;
+      let targetH = srcH;
+      if (Math.max(targetW, targetH) > maxEdge) {
+        const ratio = maxEdge / Math.max(targetW, targetH);
+        targetW = Math.max(1, Math.round(targetW * ratio));
+        targetH = Math.max(1, Math.round(targetH * ratio));
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+      if (targetFormat === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, targetW, targetH);
+      }
+      ctx.drawImage(imgSource, 0, 0, targetW, targetH);
+      if (imgSource && typeof imgSource.close === 'function') imgSource.close();
+
+      const blob = await new Promise((resolve, reject) => {
+        canvas.toBlob(
+          (b) => (b ? resolve(b) : reject(new Error('Không thể nén ảnh.'))),
+          targetFormat,
+          quality
+        );
+      });
+
+      const ext = targetFormat === 'image/webp' ? 'webp' : 'jpg';
+      const baseName = String(file.name || 'photo').replace(/\.[^.]+$/, '');
+      const tag = targetFormat === 'image/webp' ? 'WebP' : 'JPEG';
+      return {
+        blob,
+        res: `${targetW} x ${targetH} px`,
+        size: `${formatBytes(blob.size)} (${tag} ${Math.round(quality * 100)}%)`,
+        origSize: file.size,
+        newSize: blob.size,
+        name: `${baseName}.${ext}`
+      };
+    }
+
+    // Tự động chuyển toàn bộ ảnh base64 còn lại trong mảng sang URL Cloudflare R2 trước khi lưu D1
+    async function ensureItemsUploadedToR2(items, label) {
+      let uploadedCount = 0;
+      const clone = JSON.parse(JSON.stringify(items || []));
+      for (const item of clone) {
+        if (item.avatar && item.avatar.startsWith('data:image/')) {
+          item.avatar = await uploadDataUrlToR2(item.avatar, `${item.id || 'avatar'}.jpg`);
+          uploadedCount++;
+        }
+        if (item.cover && item.cover.startsWith('data:image/')) {
+          item.cover = await uploadDataUrlToR2(item.cover, `${item.id || 'cover'}.jpg`);
+          uploadedCount++;
+        }
+        if (Array.isArray(item.photos)) {
+          for (const ph of item.photos) {
+            if (ph.url && ph.url.startsWith('data:image/')) {
+              showToast(`Đang tải ảnh lên R2 (${label})...`);
+              ph.url = await uploadDataUrlToR2(ph.url, ph.name || 'photo.webp');
+              uploadedCount++;
+            }
+          }
+        }
+        if (Array.isArray(item.milestones)) {
+          for (const ms of item.milestones) {
+            if (Array.isArray(ms.photos)) {
+              for (const ph of ms.photos) {
+                if (ph.url && ph.url.startsWith('data:image/')) {
+                  showToast(`Đang tải ảnh lên R2 (${label})...`);
+                  ph.url = await uploadDataUrlToR2(ph.url, ph.name || 'photo.webp');
+                  uploadedCount++;
+                }
+              }
+            }
+          }
+        }
+      }
+      return { items: clone, uploadedCount };
+    }
+
     async function syncBootstrapFromCloudflare() {
-      if (!API_BASE_URL) return;
+      if (!API_BASE_URL || pendingCloudSyncs > 0) return;
       try {
         const data = await apiFetch('/api/bootstrap');
-        if (!data) return;
+        if (!data || pendingCloudSyncs > 0) return;
+        let changed = false;
         if (Array.isArray(data.treeMembers) && data.treeMembers.length) {
           appState.treeMembers = data.treeMembers;
-          saveTreeMembers();
+          saveTreeMembers(true);
+          changed = true;
         }
         if (Array.isArray(data.posts) && data.posts.length) {
           appState.posts = data.posts;
-          savePosts();
+          savePosts(true);
+          changed = true;
         }
         if (Array.isArray(data.babies) && data.babies.length) {
           appState.babies = data.babies;
-          saveBabies();
+          saveBabies(true);
+          changed = true;
         }
         if (Array.isArray(data.albums) && data.albums.length) {
           appState.albums = data.albums;
-          saveAlbums();
+          saveAlbums(true);
+          changed = true;
         }
-        updateAuthUI();
-        if (appState.activeTab === 'timeline') renderTimeline();
-        if (appState.activeTab === 'babies') renderBabies();
-        if (appState.activeTab === 'albums') renderAlbums();
-        if (appState.activeTab === 'tree') renderFamilyTree();
+        if (changed) {
+          if (appState.activeTab === 'timeline') renderTimeline();
+          if (appState.activeTab === 'babies') renderBabies();
+          if (appState.activeTab === 'albums') renderAlbums();
+          if (appState.activeTab === 'tree') {
+            renderFamilyTree();
+            setTimeout(resetTreeView, 60);
+          }
+        }
       } catch (err) {
-        console.warn('Không thể đồng bộ Cloudflare API, tạm dùng dữ liệu máy:', err);
+        console.warn('Không đồng bộ được từ Cloudflare D1:', err.message);
       }
     }
 
-    function getDefaultTreeMembers() {
-      return [
-        // Thành viên mặc định ban đầu của bạn (Đời 2)
-        { id: 'm_luong_dai_duong', gen: 2, name: 'Lương Đại Dương', role: 'Thành viên', years: '1992', bio: '0388874784', spouseId: null, parentId: null, avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80' },
+    async function pushSyncToCloud(path, items, label) {
+      if (!API_BASE_URL) return true;
+      pendingCloudSyncs++;
+      try {
+        showToast(`Đang chuẩn bị đồng bộ ${label}...`);
+        const { items: r2Items, uploadedCount } = await ensureItemsUploadedToR2(items, label);
+        if (uploadedCount > 0) {
+          if (path === '/api/sync/tree') { appState.treeMembers = r2Items; saveLocalSafe(TREE_STORAGE_KEY, r2Items); }
+          if (path === '/api/sync/posts') { appState.posts = r2Items; saveLocalSafe(POSTS_STORAGE_KEY, r2Items); }
+          if (path === '/api/sync/babies') { appState.babies = r2Items; saveLocalSafe(BABIES_STORAGE_KEY, r2Items); }
+          if (path === '/api/sync/albums') { appState.albums = r2Items; saveLocalSafe(ALBUMS_STORAGE_KEY, r2Items); }
+        }
+        showToast(`Đang đồng bộ ${label} lên máy chủ...`);
+        await apiFetch(path, {
+          method: 'POST',
+          body: JSON.stringify({ items: r2Items })
+        });
+        showToast(`Đã đồng bộ ${label} thành công!`);
+        return true;
+      } catch (err) {
+        console.warn(`Lỗi đồng bộ ${label} lên D1:`, err.message);
+        showToast(`Lỗi đồng bộ ${label}: ${err.message || 'Quá tải dung lượng hoặc mất mạng'}`);
+        return false;
+      } finally {
+        pendingCloudSyncs = Math.max(0, pendingCloudSyncs - 1);
+      }
+    }
 
-        // Đời 1: Cụ / Cố
-        { id: 'm1', gen: 1, name: 'Ông cố Nguyễn Văn Khang', role: 'Ông cố', years: '1920 - 1998', bio: 'Thủy tổ chi trưởng của gia đình.', spouseId: 'm2', parentId: null, avatar: 'https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm2', gen: 1, name: 'Bà cố Phạm Thị Sen', role: 'Bà cố', years: '1924 - 2005', bio: 'Người bà tần tảo, hiền hậu.', spouseId: 'm1', parentId: null, avatar: 'https://images.unsplash.com/photo-1551843073-4a9a5b6fcd5f?auto=format&fit=crop&w=200&q=80' },
+    function saveLocalSafe(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch (e) {
+        console.warn(`Không lưu tạm được vào localStorage (${key}):`, e.message);
+      }
+    }
 
-        // Đời 2: Ông Bà (con của Ông cố ❤ Bà cố: m1)
-        { id: 'm3', gen: 2, name: 'Ông chú Nguyễn Văn Bình', role: 'Ông chú', years: '1948', bio: 'Em trai ông nội.', spouseId: null, parentId: 'm1', avatar: 'https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm4', gen: 2, name: 'Ông nội Nguyễn Văn An', role: 'Ông nội', years: '1952', bio: 'Nguyên kỹ sư xây dựng.', spouseId: 'm5', parentId: 'm1', avatar: 'https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm5', gen: 2, name: 'Bà nội Trần Thị Mai', role: 'Bà nội', years: '1955', bio: 'Nấu ăn rất ngon.', spouseId: 'm4', parentId: null, avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm6', gen: 2, name: 'Bà cô Nguyễn Thị Lan', role: 'Bà cô', years: '1958', bio: 'Em gái ông nội.', spouseId: null, parentId: 'm1', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80' },
+    function saveTreeMembers(skipCloud = false) {
+      saveLocalSafe(TREE_STORAGE_KEY, appState.treeMembers);
+      if (!skipCloud) return pushSyncToCloud('/api/sync/tree', appState.treeMembers, 'gia phả');
+    }
 
-        // Đời 3: Bố Mẹ & Cô Chú (Cô m8 và Cha m9 là con của Ông nội ❤ Bà nội: m4)
-        { id: 'm7', gen: 3, name: 'Dượng Lê Quốc Huy', role: 'Dượng', years: '1976', bio: 'Chồng của cô Hoa.', spouseId: 'm8', parentId: null, avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm8', gen: 3, name: 'Cô Nguyễn Thị Hoa', role: 'Cô', years: '1978', bio: 'Chị gái của cha.', spouseId: 'm7', parentId: 'm4', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm9', gen: 3, name: 'Cha Nguyễn Minh Đức', role: 'Cha', years: '1980', bio: 'Trụ cột gia đình.', spouseId: 'm10', parentId: 'm4', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm10', gen: 3, name: 'Mẹ Vũ Thu Hà', role: 'Mẹ', years: '1982', bio: 'Giáo viên tiểu học.', spouseId: 'm9', parentId: null, avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80' },
+    function savePosts(skipCloud = false) {
+      saveLocalSafe(POSTS_STORAGE_KEY, appState.posts);
+      if (!skipCloud) return pushSyncToCloud('/api/sync/posts', appState.posts, 'sự kiện');
+    }
 
-        // Đời 4: Thế hệ mình
-        { id: 'm11', gen: 4, name: 'Lê Minh Quân', role: 'Anh họ', years: '2000', bio: 'Con của Dượng ❤ Cô.', spouseId: null, parentId: 'm7', avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm12', gen: 4, name: 'Lê Thảo Vy', role: 'Chị họ', years: '2002', bio: 'Con của Dượng ❤ Cô.', spouseId: null, parentId: 'm7', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm13', gen: 4, name: 'Nguyễn Thu Thảo', role: 'Vợ', years: '2003', bio: 'Người bạn đời tuyệt vời.', spouseId: 'm14', parentId: null, avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm14', gen: 4, name: 'Nguyễn Minh Hùng (Tôi)', role: 'Chồng (Tôi)', years: '2001', bio: 'Người tạo lập website gia đình này.', spouseId: 'm13', parentId: 'm9', avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm15', gen: 4, name: 'Nguyễn Ngọc Linh', role: 'Chị/Em gái', years: '2005', bio: 'Em gái út trong nhà.', spouseId: 'm16', parentId: 'm9', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm16', gen: 4, name: 'Trần Hoàng Nam', role: 'Em rể', years: '2004', bio: 'Chồng của em gái.', spouseId: 'm15', parentId: null, avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80' },
+    function saveBabies(skipCloud = false) {
+      saveLocalSafe(BABIES_STORAGE_KEY, appState.babies);
+      if (!skipCloud) return pushSyncToCloud('/api/sync/babies', appState.babies, 'ảnh em bé');
+    }
 
-        // Đời 5: Con & Cháu
-        { id: 'm17', gen: 5, name: 'Đỗ Gia Bảo', role: 'Con rể', years: '2024', bio: 'Chồng của con gái.', spouseId: 'm18', parentId: null, avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm18', gen: 5, name: 'Nguyễn An Nhiên', role: 'Con gái', years: '2025', bio: 'Con gái của Vợ ❤ Chồng.', spouseId: 'm17', parentId: 'm14', avatar: 'https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm19', gen: 5, name: 'Trần Minh Khôi', role: 'Cháu trai', years: '2026', bio: 'Con của Em gái ❤ Em rể.', spouseId: null, parentId: 'm15', avatar: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm20', gen: 5, name: 'Trần Bảo Ngọc', role: 'Cháu gái', years: '2026', bio: 'Con của Em gái ❤ Em rể.', spouseId: null, parentId: 'm15', avatar: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=200&q=80' },
-
-        // Đời 6: Chắt / Cháu nội ngoại
-        { id: 'm21', gen: 6, name: 'Đỗ Minh Khang', role: 'Cháu trai', years: '2026', bio: 'Cháu trai (Bé Bắp).', spouseId: null, parentId: 'm18', avatar: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=200&q=80' },
-        { id: 'm22', gen: 6, name: 'Đỗ Minh Châu', role: 'Cháu gái', years: '2026', bio: 'Cháu gái đáng yêu.', spouseId: null, parentId: 'm18', avatar: 'https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=200&q=80' }
-      ];
+    function saveAlbums(skipCloud = false) {
+      saveLocalSafe(ALBUMS_STORAGE_KEY, appState.albums);
+      if (!skipCloud) return pushSyncToCloud('/api/sync/albums', appState.albums, 'album');
     }
 
     function loadTreeMembers() {
@@ -854,120 +1181,22 @@
         const saved = localStorage.getItem(TREE_STORAGE_KEY);
         if (saved) return JSON.parse(saved);
       } catch (e) {}
-      return getDefaultTreeMembers();
-    }
-    function saveTreeMembers() {
-      try { localStorage.setItem(TREE_STORAGE_KEY, JSON.stringify(appState.treeMembers)); } catch (e) {}
+      return [];
     }
 
-    function getDefaultPosts() {
-      return [
-        {
-          id: 'p1', year: '2026', title: 'Tết Bính Ngọ 2026 cả nhà sum vầy', date: '2026-02-17',
-          location: 'Nhà Ông Bà Nội, TP. Hồ Chí Minh',
-          caption: 'Sáng mùng 1 cả đại gia đình cùng chúc Tết ông bà, Bé Bắp và Bé Sữa nhận lì xì cười tít mắt!',
-          photos: [
-            { url: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85', res: '4032 x 3024 px', size: '4.6 MB (Ảnh gốc)', name: 'tet_2026_1.jpg' },
-            { url: 'https://images.unsplash.com/photo-1542037104857-ffbb0b9155fb?auto=format&fit=crop&w=1000&q=85', res: '4032 x 3024 px', size: '3.9 MB (Ảnh gốc)', name: 'tet_2026_2.jpg' }
-          ],
-          comments: [
-            { author: 'Bà Nội', text: 'Nhìn các cháu lớn nhanh khỏe mạnh ông bà vui lắm!' },
-            { author: 'Mẹ Thảo', text: 'Năm sau cả nhà mình lại chụp thêm tấm nữa ngay gốc mai này nhé.' }
-          ]
-        },
-        {
-          id: 'p2', year: '2025', title: 'Chuyến du lịch hè Phú Quốc 2025', date: '2025-07-12',
-          location: 'Bãi Sao, Phú Quốc',
-          caption: 'Lần đầu tiên Bé Bắp được xuống biển tắm nắng, thích quá không chịu lên bờ luôn.',
-          photos: [
-            { url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85', res: '5120 x 3840 px', size: '6.1 MB (Ảnh gốc)', name: 'phu_quoc_2025.jpg' },
-            { url: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=85', res: '4032 x 3024 px', size: '5.2 MB (Ảnh gốc)', name: 'hoang_hon_bien.jpg' },
-            { url: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1000&q=85', res: '4032 x 3024 px', size: '4.8 MB (Ảnh gốc)', name: 'bo_cat_trang.jpg' }
-          ],
-          comments: [{ author: 'Bố Hùng', text: 'Hải sản tươi ngon mà biển êm, hợp cho cả ông bà đi nghỉ dưỡng.' }]
-        },
-        {
-          id: 'p3', year: '2024', title: 'Mừng thọ Ông Nội 70 tuổi 2024', date: '2024-10-05',
-          location: 'Nhà hàng Quê Hương',
-          caption: 'Chúc ông nội luôn mạnh khỏe, sống vui vầy bên con cháu thật lâu ạ!',
-          photos: [
-            { url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85', res: '4032 x 3024 px', size: '4.4 MB (Ảnh gốc)', name: 'mung_tho_ong_noi.jpg' }
-          ],
-          comments: [{ author: 'Cô Lan', text: 'Bức ảnh đông đủ cả nhà mình đẹp quá!' }]
-        }
-      ];
-    }
     function loadPosts() {
       try { const s = localStorage.getItem(POSTS_STORAGE_KEY); if (s) return JSON.parse(s); } catch (e) {}
-      return getDefaultPosts();
-    }
-    function savePosts() {
-      try { localStorage.setItem(POSTS_STORAGE_KEY, JSON.stringify(appState.posts)); } catch (e) {}
+      return [];
     }
 
-    function getDefaultBabies() {
-      return [
-        {
-          id: 'b1', nickname: 'Bé Bắp', fullname: 'Nguyễn Minh Khang', dob: '2024-03-15',
-          avatar: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=400&q=80', color: 'warm',
-          milestones: [
-            { id: 'm1', title: 'Sơ sinh (0-2 tháng)', age: '0 - 2 tháng', note: 'Bé chào đời khỏe mạnh 3.4kg.', photos: [{ url: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=800&q=80', res: '4032 x 3024 px', size: '3.8 MB (Ảnh gốc)', name: 'bap_so_sinh.jpg' }] },
-            { id: 'm2', title: '3 tháng biết lẫy', age: '3 tháng tuổi', note: 'Cười khanh khách cả ngày.', photos: [{ url: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80', res: '4032 x 3024 px', size: '4.1 MB (Ảnh gốc)', name: 'bap_biet_lay.jpg' }] },
-            { id: 'm3', title: '6 tháng ăn dặm', age: '6 tháng tuổi', note: 'Món đầu tiên là cháo bí đỏ.', photos: [{ url: 'https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=800&q=80', res: '4032 x 3024 px', size: '3.5 MB (Ảnh gốc)', name: 'bap_an_dam.jpg' }] },
-            { id: 'm4', title: 'Thôi nôi 1 tuổi', age: '12 tháng tuổi', note: 'Bốc trúng cuốn sách.', photos: [{ url: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80', res: '4032 x 3024 px', size: '4.7 MB (Ảnh gốc)', name: 'bap_thoi_noi.jpg' }] }
-          ]
-        },
-        {
-          id: 'b2', nickname: 'Bé Sữa', fullname: 'Nguyễn An Nhiên', dob: '2026-01-10',
-          avatar: 'https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=400&q=80', color: 'leaf',
-          milestones: [
-            { id: 'm5', title: 'Sơ sinh (0-2 tháng)', age: '0 - 2 tháng', note: 'Bé ngoan, ngủ sâu.', photos: [{ url: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80', res: '4032 x 3024 px', size: '4.0 MB (Ảnh gốc)', name: 'sua_so_sinh.jpg' }] },
-            { id: 'm6', title: '3 tháng biết lẫy', age: '3 tháng tuổi', note: '', photos: [] }
-          ]
-        }
-      ];
-    }
     function loadBabies() {
       try { const s = localStorage.getItem(BABIES_STORAGE_KEY); if (s) return JSON.parse(s); } catch (e) {}
-      return getDefaultBabies();
-    }
-    function saveBabies() {
-      try { localStorage.setItem(BABIES_STORAGE_KEY, JSON.stringify(appState.babies)); } catch (e) {}
+      return [];
     }
 
-    function getDefaultAlbums() {
-      return [
-        {
-          id: 'al1',
-          title: 'Tết Sum Vầy 2026',
-          dateLabel: 'Tháng 02/2026',
-          description: 'Những khoảnh khắc đón năm mới Bính Ngọ ấm áp bên ông bà và các cháu.',
-          cover: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80',
-          photos: [
-            { url: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85', res: '4032 x 3024 px', size: '4.6 MB (Ảnh gốc)', name: 'tet_sum_vay_1.jpg' },
-            { url: 'https://images.unsplash.com/photo-1542037104857-ffbb0b9155fb?auto=format&fit=crop&w=1000&q=85', res: '4032 x 3024 px', size: '3.9 MB (Ảnh gốc)', name: 'tet_sum_vay_2.jpg' }
-          ]
-        },
-        {
-          id: 'al2',
-          title: 'Du Lịch Biển Phú Quốc',
-          dateLabel: 'Tháng 07/2025',
-          description: 'Chuyến nghỉ hè đáng nhớ cùng cả đại gia đình tại Bãi Sao.',
-          cover: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-          photos: [
-            { url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85', res: '5120 x 3840 px', size: '6.1 MB (Ảnh gốc)', name: 'phu_quoc_1.jpg' },
-            { url: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=85', res: '4032 x 3024 px', size: '5.2 MB (Ảnh gốc)', name: 'phu_quoc_2.jpg' },
-            { url: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1000&q=85', res: '4032 x 3024 px', size: '4.8 MB (Ảnh gốc)', name: 'phu_quoc_3.jpg' }
-          ]
-        }
-      ];
-    }
     function loadAlbums() {
       try { const s = localStorage.getItem(ALBUMS_STORAGE_KEY); if (s) return JSON.parse(s); } catch (e) {}
-      return getDefaultAlbums();
-    }
-    function saveAlbums() {
-      try { localStorage.setItem(ALBUMS_STORAGE_KEY, JSON.stringify(appState.albums)); } catch (e) {}
+      return [];
     }
 
     const GEN_LABELS = {
@@ -988,16 +1217,218 @@
       pendingAvatarDataUrl: null,
       pendingBabyAvatarDataUrl: null,
       pendingAlbumCoverDataUrl: null,
+      isCloudLoading: true,
       posts: loadPosts(),
       babies: loadBabies(),
       albums: loadAlbums(),
       treeMembers: loadTreeMembers(),
-      currentUser: loadAuthUser()
+      currentUser: loadAuthUser(),
+      photoPageLimits: {},
+      bulkSelectKey: null,
+      bulkSelectedIds: new Set()
     };
 
-    // ==================== ĐĂNG NHẬP BẰNG SĐT & OTP ====================
-    let generatedOtpCode = '';
-    let pendingLoginPhone = '';
+    const PHOTO_PAGE_SIZE = 24;
+
+    function getPhotoLimit(key) {
+      return appState.photoPageLimits[key] || PHOTO_PAGE_SIZE;
+    }
+
+    function showMorePhotos(key, total) {
+      const next = Math.min(total, getPhotoLimit(key) + PHOTO_PAGE_SIZE);
+      appState.photoPageLimits[key] = next;
+      if (appState.activeTab === 'timeline') renderTimeline();
+      if (appState.activeTab === 'babies') renderBabies();
+      if (appState.activeTab === 'albums') renderAlbums();
+    }
+
+    // ==================== CHẾ ĐỘ CHỌN & XÓA NHIỀU ẢNH HÀNG LOẠT (BƯỚC 4) ====================
+    function getBulkToken(photo, idx) {
+      return photo.id ? `id:${photo.id}` : `url:${photo.url || idx}`;
+    }
+
+    function toggleBulkMode(groupKey) {
+      if (!requireLogin('chọn nhiều ảnh')) return;
+      if (appState.bulkSelectKey === groupKey) {
+        appState.bulkSelectKey = null;
+        appState.bulkSelectedIds.clear();
+      } else {
+        appState.bulkSelectKey = groupKey;
+        appState.bulkSelectedIds.clear();
+      }
+      if (appState.activeTab === 'timeline') renderTimeline();
+      if (appState.activeTab === 'babies') renderBabies();
+      if (appState.activeTab === 'albums') renderAlbums();
+    }
+
+    function toggleBulkPhoto(groupKey, token) {
+      if (appState.bulkSelectKey !== groupKey) return;
+      if (appState.bulkSelectedIds.has(token)) {
+        appState.bulkSelectedIds.delete(token);
+      } else {
+        appState.bulkSelectedIds.add(token);
+      }
+      if (appState.activeTab === 'timeline') renderTimeline();
+      if (appState.activeTab === 'babies') renderBabies();
+      if (appState.activeTab === 'albums') renderAlbums();
+    }
+
+    function selectAllVisibleBulkPhotos(groupKey, tokens) {
+      if (appState.bulkSelectKey !== groupKey) return;
+      const allSelected = tokens.length > 0 && tokens.every(t => appState.bulkSelectedIds.has(t));
+      if (allSelected) {
+        tokens.forEach(t => appState.bulkSelectedIds.delete(t));
+      } else {
+        tokens.forEach(t => appState.bulkSelectedIds.add(t));
+      }
+      if (appState.activeTab === 'timeline') renderTimeline();
+      if (appState.activeTab === 'babies') renderBabies();
+      if (appState.activeTab === 'albums') renderAlbums();
+    }
+
+    function confirmBulkDelete(targetType, targetId, extraId = null) {
+      if (!requireLogin('xóa nhiều ảnh')) return;
+      const count = appState.bulkSelectedIds.size;
+      if (!count) {
+        showToast('Bạn chưa chọn ảnh nào để xóa.');
+        return;
+      }
+      openConfirmModal(
+        `Xóa ${count} ảnh đã chọn?`,
+        `Bạn có chắc chắn muốn xóa ${count} bức ảnh này không? Thao tác này không thể hoàn tác.`,
+        async () => {
+          const ids = [];
+          const urls = [];
+          appState.bulkSelectedIds.forEach(token => {
+            if (token.startsWith('id:')) ids.push(token.slice(3));
+            else if (token.startsWith('url:')) urls.push(token.slice(4));
+          });
+
+          const auditNote = `Xóa ${count} ảnh bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
+          if (API_BASE_URL) {
+            pendingCloudSyncs++;
+            try {
+              await apiFetch('/api/media/delete', {
+                method: 'POST',
+                body: JSON.stringify({ targetType, targetId, ids, urls, auditNote })
+              });
+            } catch (err) {
+              console.warn('Lỗi xóa hàng loạt trên D1:', err.message);
+              showToast(`Lỗi xóa ảnh trên máy chủ: ${err.message}`);
+              return;
+            } finally {
+              pendingCloudSyncs = Math.max(0, pendingCloudSyncs - 1);
+            }
+          }
+
+          const shouldRemove = (ph, idx) => appState.bulkSelectedIds.has(getBulkToken(ph, idx));
+          if (targetType === 'post') {
+            const post = appState.posts.find(p => p.id === targetId);
+            if (post) {
+              post.photos = post.photos.filter((ph, idx) => !shouldRemove(ph, idx));
+              post.auditNote = auditNote;
+              savePosts(true);
+            }
+          } else if (targetType === 'milestone') {
+            const baby = appState.babies.find(b => b.id === extraId);
+            const ms = baby?.milestones.find(m => m.id === targetId);
+            if (ms) {
+              ms.photos = ms.photos.filter((ph, idx) => !shouldRemove(ph, idx));
+              ms.auditNote = auditNote;
+              saveBabies(true);
+            }
+          } else if (targetType === 'album') {
+            const al = appState.albums.find(a => a.id === targetId);
+            if (al) {
+              al.photos = al.photos.filter((ph, idx) => !shouldRemove(ph, idx));
+              al.auditNote = auditNote;
+              saveAlbums(true);
+            }
+          }
+
+          appState.bulkSelectKey = null;
+          appState.bulkSelectedIds.clear();
+          if (appState.activeTab === 'timeline') renderTimeline();
+          if (appState.activeTab === 'babies') renderBabies();
+          if (appState.activeTab === 'albums') renderAlbums();
+          showToast(`Đã xóa thành công ${count} ảnh!`);
+        }
+      );
+    }
+
+    function renderBulkToolbar(groupKey, visibleTokens, targetType, targetId, extraId = null) {
+      const isBulk = appState.bulkSelectKey === groupKey;
+      if (!isBulk) {
+        return `
+          <div class="flex justify-end mb-2">
+            <button onclick="toggleBulkMode('${groupKey}')" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs sm:text-sm min-h-[38px]">
+              ☑️ Chọn nhiều ảnh
+            </button>
+          </div>`;
+      }
+      const selectedCount = appState.bulkSelectedIds.size;
+      const allSelected = visibleTokens.length > 0 && visibleTokens.every(t => appState.bulkSelectedIds.has(t));
+      const tokensJson = JSON.stringify(visibleTokens).replace(/'/g, "&#39;");
+      const extraArg = extraId ? `'${extraId}'` : 'null';
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-2xl px-3.5 py-2.5 mb-2.5">
+          <span class="text-sm font-bold text-amber-900">Đang chọn ${selectedCount} ảnh</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick='selectAllVisibleBulkPhotos("${groupKey}", ${tokensJson})' class="px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 text-ink font-bold text-xs sm:text-sm min-h-[36px]">
+              ${allSelected ? 'Bỏ chọn hết' : 'Chọn tất cả đang hiện'}
+            </button>
+            <button onclick="confirmBulkDelete('${targetType}', '${targetId}', ${extraArg})" ${selectedCount === 0 ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white font-bold text-xs sm:text-sm min-h-[36px]">
+              Xóa (${selectedCount})
+            </button>
+            <button onclick="toggleBulkMode('${groupKey}')" class="px-3 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-xs sm:text-sm min-h-[36px]">
+              Hủy
+            </button>
+          </div>
+        </div>`;
+    }
+
+    // ==================== API BƯỚC 1: THÊM / XÓA LẺ TỪNG ẢNH VÀO D1 ====================
+    async function addMediaPhotosToD1(targetType, targetId, photos, auditNote = '') {
+      if (!API_BASE_URL || !photos.length) return photos;
+      pendingCloudSyncs++;
+      try {
+        const res = await apiFetch('/api/media/add', {
+          method: 'POST',
+          body: JSON.stringify({ targetType, targetId, photos, auditNote })
+        });
+        return Array.isArray(res?.photos) ? res.photos : photos;
+      } catch (err) {
+        console.warn('API /api/media/add lỗi, sẽ thử đồng bộ dự phòng:', err.message);
+        err.isMediaAddFallback = true;
+        throw err;
+      } finally {
+        pendingCloudSyncs = Math.max(0, pendingCloudSyncs - 1);
+      }
+    }
+
+    async function deleteMediaPhotosFromD1(targetType, targetId, photo, auditNote = '') {
+      if (!API_BASE_URL || !photo) return true;
+      pendingCloudSyncs++;
+      try {
+        const ids = photo.id ? [photo.id] : [];
+        const urls = !photo.id && photo.url ? [photo.url] : [];
+        if (!ids.length && !urls.length) return true;
+        await apiFetch('/api/media/delete', {
+          method: 'POST',
+          body: JSON.stringify({ targetType, targetId, ids, urls, auditNote })
+        });
+        return true;
+      } catch (err) {
+        console.warn('Lỗi xóa ảnh lẻ trên D1:', err.message);
+        showToast(`Lỗi xóa ảnh trên máy chủ: ${err.message}`);
+        return false;
+      } finally {
+        pendingCloudSyncs = Math.max(0, pendingCloudSyncs - 1);
+      }
+    }
+
+    // ==================== ĐĂNG NHẬP BẰNG SĐT HOẶC EMAIL + OTP GỬI VỀ EMAIL ====================
+    let pendingLoginIdentifier = '';
 
     function requireLogin(actionName = 'thực hiện thao tác này') {
       if (!appState.currentUser) {
@@ -1022,11 +1453,52 @@
       return (phone || '').replace(/\D/g, '');
     }
 
+    function normalizeEmail(email) {
+      return (email || '').trim().toLowerCase();
+    }
+
+    function setAuthCookie(user) {
+      const maxAge = 30 * 24 * 60 * 60; // 30 ngày
+      if (user) {
+        const safeUser = {
+          memberId: user.memberId || '',
+          name: user.name || '',
+          role: user.role || '',
+          phone: user.phone || '',
+          email: user.email || '',
+          avatar: (user.avatar && !String(user.avatar).startsWith('data:')) ? user.avatar : null
+        };
+        document.cookie = `${AUTH_STORAGE_KEY}=${encodeURIComponent(JSON.stringify(safeUser))}; max-age=${maxAge}; path=/; SameSite=Lax`;
+      } else {
+        document.cookie = `${AUTH_STORAGE_KEY}=; max-age=0; path=/; SameSite=Lax`;
+      }
+    }
+
+    function getAuthCookie() {
+      const prefix = `${AUTH_STORAGE_KEY}=`;
+      const parts = document.cookie ? document.cookie.split('; ') : [];
+      for (const part of parts) {
+        if (part.startsWith(prefix)) {
+          try {
+            return JSON.parse(decodeURIComponent(part.slice(prefix.length)));
+          } catch (e) {
+            return null;
+          }
+        }
+      }
+      return null;
+    }
+
     function loadAuthUser() {
       try {
         const s = localStorage.getItem(AUTH_STORAGE_KEY);
         if (s) return JSON.parse(s);
       } catch (e) {}
+      const fromCookie = getAuthCookie();
+      if (fromCookie) {
+        try { localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(fromCookie)); } catch (e) {}
+        return fromCookie;
+      }
       return null;
     }
 
@@ -1036,13 +1508,20 @@
         if (user) localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
         else localStorage.removeItem(AUTH_STORAGE_KEY);
       } catch (e) {}
+      setAuthCookie(user);
       updateAuthUI();
     }
 
-    function findMemberByPhone(phone) {
-      const target = normalizePhone(phone);
-      if (!target) return null;
-      return appState.treeMembers.find(m => normalizePhone(m.bio) === target) || null;
+    function findMemberByIdentifier(identifier) {
+      const raw = (identifier || '').trim();
+      if (!raw) return null;
+      if (raw.includes('@')) {
+        const email = normalizeEmail(raw);
+        return appState.treeMembers.find(m => normalizeEmail(m.email) === email) || null;
+      }
+      const digits = normalizePhone(raw);
+      if (digits.length < 8) return null;
+      return appState.treeMembers.find(m => normalizePhone(m.bio) === digits) || null;
     }
 
     function updateAuthUI() {
@@ -1071,7 +1550,7 @@
       if (appState.currentUser) {
         openConfirmModal(
           'Đăng xuất tài khoản',
-          `Bạn đang đăng nhập với tên "${appState.currentUser.name}" (${appState.currentUser.phone}). Bạn có muốn đăng xuất không?`,
+          `Bạn đang đăng nhập với tên "${appState.currentUser.name}". Bạn có muốn đăng xuất không?`,
           () => {
             saveAuthUser(null);
             showToast('Đã đăng xuất tài khoản.');
@@ -1083,8 +1562,8 @@
     }
 
     function openLoginModal() {
-      backToPhoneStep();
-      document.getElementById('login-phone-input').value = '';
+      backToIdentifierStep();
+      document.getElementById('login-identifier-input').value = '';
       document.getElementById('login-otp-input').value = '';
       document.getElementById('login-modal').classList.remove('hidden');
     }
@@ -1093,41 +1572,49 @@
       document.getElementById('login-modal').classList.add('hidden');
     }
 
-    function backToPhoneStep() {
-      document.getElementById('login-step-phone').classList.remove('hidden');
+    function backToIdentifierStep() {
+      document.getElementById('login-step-identifier').classList.remove('hidden');
       document.getElementById('login-step-otp').classList.add('hidden');
     }
 
     function handleRequestOtp(e) {
       e.preventDefault();
-      const rawPhone = document.getElementById('login-phone-input').value.trim();
-      const digits = normalizePhone(rawPhone);
-      if (digits.length < 8) {
-        showToast('Vui lòng nhập số điện thoại hợp lệ.');
+      const rawIdentifier = document.getElementById('login-identifier-input').value.trim();
+      if (!rawIdentifier) {
+        showToast('Vui lòng nhập số điện thoại hoặc email.');
         return;
       }
 
-      const matchedMember = findMemberByPhone(rawPhone);
-      if (!matchedMember) {
-        showToast('Số điện thoại này chưa có trong Cây Gia Phả.');
+      const btn = document.getElementById('login-request-btn');
+      const matched = findMemberByIdentifier(rawIdentifier);
+      if (matched && !matched.email) {
+        showToast(`Thành viên "${matched.name}" chưa cập nhật Email trong Cây Gia Phả.`);
         return;
       }
 
-      pendingLoginPhone = rawPhone;
+      pendingLoginIdentifier = rawIdentifier;
+      btn.disabled = true;
+      btn.textContent = 'Đang gửi mã OTP...';
+
       apiFetch('/api/auth/request-otp', {
         method: 'POST',
-        body: JSON.stringify({ phone: rawPhone }),
+        body: JSON.stringify({ identifier: rawIdentifier }),
       })
-        .then(() => {
-          document.getElementById('otp-sent-phone').textContent = rawPhone;
-          document.getElementById('login-step-phone').classList.add('hidden');
+        .then((res) => {
+          document.getElementById('otp-sent-email').textContent = res.maskedEmail || (matched ? matched.email : 'email đã đăng ký');
+          document.getElementById('otp-sent-name').textContent = res.memberName || (matched ? matched.name : '');
+          document.getElementById('login-step-identifier').classList.add('hidden');
           document.getElementById('login-step-otp').classList.remove('hidden');
           document.getElementById('login-otp-input').value = '';
           document.getElementById('login-otp-input').focus();
-          showToast(`Đã gửi mã OTP qua SMS tới ${rawPhone}`);
+          showToast('Đã gửi mã OTP 6 số về Email!');
         })
         .catch((err) => {
           showToast(err.message || 'Không thể gửi mã OTP lúc này.');
+        })
+        .finally(() => {
+          btn.disabled = false;
+          btn.textContent = 'Gửi mã OTP về Email';
         });
     }
 
@@ -1139,13 +1626,17 @@
         return;
       }
 
+      const btn = document.getElementById('login-verify-btn');
+      btn.disabled = true;
+      btn.textContent = 'Đang xác nhận...';
+
       apiFetch('/api/auth/verify-otp', {
         method: 'POST',
-        body: JSON.stringify({ phone: pendingLoginPhone, otp: entered }),
+        body: JSON.stringify({ identifier: pendingLoginIdentifier, otp: entered }),
       })
         .then((res) => {
           const user = res?.user;
-          if (!user || !user.memberId) {
+          if (!user || !user.name) {
             showToast('Tài khoản không hợp lệ.');
             return;
           }
@@ -1155,6 +1646,10 @@
         })
         .catch((err) => {
           showToast(err.message || 'Xác thực OTP thất bại.');
+        })
+        .finally(() => {
+          btn.disabled = false;
+          btn.textContent = 'Xác nhận đăng nhập';
         });
     }
 
@@ -1198,7 +1693,16 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== MỤC 1: TIMELINE (ĐẦY ĐỦ CRUD) ====================
+    // ==================== MỤC 1: TIMELINE ====================
+    function getPostSortTime(p) {
+      if (p.date) {
+        const t = new Date(p.date).getTime();
+        if (!Number.isNaN(t)) return t;
+      }
+      const yr = parseInt(p.year, 10);
+      return Number.isNaN(yr) ? 0 : new Date(`${yr}-01-01`).getTime();
+    }
+
     function renderTimeline() {
       const years = ['all', ...Array.from(new Set(appState.posts.map(p => String(p.year)))).sort((a, b) => b - a)];
       if (appState.selectedYear !== 'all' && !years.includes(String(appState.selectedYear))) {
@@ -1209,7 +1713,8 @@
         return `<button onclick="filterYear('${y}')" class="px-5 py-2.5 rounded-2xl text-base font-bold whitespace-nowrap min-h-[44px] transition-all border ${active ? 'bg-warm-600 text-white border-warm-600 shadow-sm' : 'bg-white text-stone-700 border-stone-200 hover:bg-warm-50'}">${y === 'all' ? 'Tất cả' : y}</button>`;
       }).join('');
 
-      const filtered = appState.selectedYear === 'all' ? appState.posts : appState.posts.filter(p => String(p.year) === String(appState.selectedYear));
+      const filtered = (appState.selectedYear === 'all' ? [...appState.posts] : appState.posts.filter(p => String(p.year) === String(appState.selectedYear)))
+        .sort((a, b) => getPostSortTime(b) - getPostSortTime(a));
       if (!filtered.length) {
         document.getElementById('timeline-container').innerHTML = `<div class="bg-white rounded-3xl border border-dashed border-stone-300 p-10 text-center text-stone-500 text-lg font-medium">Chưa có sự kiện nào trong năm này. Bấm <strong>+ Thêm sự kiện</strong> để bắt đầu lưu giữ kỷ niệm nhé!</div>`;
         return;
@@ -1217,24 +1722,43 @@
 
       document.getElementById('timeline-container').innerHTML = filtered.map(post => {
         const dateFmt = post.date.split('-').reverse().join('/');
-        const gridClass = post.photos.length === 1 ? 'grid-cols-1' : post.photos.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3';
-        const photosHtml = post.photos.map((ph, idx) => `
-          <div class="relative group overflow-hidden rounded-2xl bg-stone-200 ${post.photos.length === 1 ? 'aspect-[16/10]' : 'aspect-square'}">
-            <img src="${ph.url}" alt="${post.title}" loading="lazy"
-                 onclick='openLightbox(${JSON.stringify(post.photos).replace(/'/g, "&#39;")}, ${idx}, ${JSON.stringify(post.title).replace(/'/g, "&#39;")}, { type: "post", postId: "${post.id}" })'
-                 class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-300">
-            <button onclick="event.stopPropagation(); confirmDeletePostPhoto('${post.id}', ${idx})"
+        const pageKey = `post_${post.id}`;
+        const limit = getPhotoLimit(pageKey);
+        const visiblePhotos = post.photos.slice(0, limit);
+        const remaining = Math.max(0, post.photos.length - visiblePhotos.length);
+        const isBulk = appState.bulkSelectKey === pageKey;
+        const visibleTokens = visiblePhotos.map((ph, idx) => getBulkToken(ph, idx));
+        const bulkToolbarHtml = post.photos.length ? renderBulkToolbar(pageKey, visibleTokens, 'post', post.id) : '';
+        const gridClass = visiblePhotos.length === 1 ? 'grid-cols-1' : visiblePhotos.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3';
+        const photosHtml = visiblePhotos.map((ph, idx) => {
+          const token = getBulkToken(ph, idx);
+          const checked = isBulk && appState.bulkSelectedIds.has(token);
+          const escapedToken = token.replace(/'/g, "\\'");
+          const clickAction = isBulk
+            ? `toggleBulkPhoto('${pageKey}', '${escapedToken}')`
+            : `openLightbox(${JSON.stringify(post.photos).replace(/'/g, "&#39;")}, ${idx}, ${JSON.stringify(post.title).replace(/'/g, "&#39;")}, { type: "post", postId: "${post.id}" })`;
+          return `
+          <div class="relative group overflow-hidden rounded-2xl bg-stone-200 ${visiblePhotos.length === 1 ? 'aspect-[16/10]' : 'aspect-square'} ${checked ? 'ring-4 ring-rose-500 ring-offset-2' : ''}">
+            <img src="${ph.url}" alt="${post.title}" loading="lazy" decoding="async"
+                 onclick='${clickAction}'
+                 class="w-full h-full object-cover cursor-pointer ${isBulk ? (checked ? 'opacity-80 scale-95' : 'opacity-95') : 'group-hover:scale-105'} transition-all duration-200">
+            ${isBulk
+              ? `<button type="button" onclick="event.stopPropagation(); toggleBulkPhoto('${pageKey}', '${escapedToken}')" class="absolute top-2 left-2 w-8 h-8 rounded-full border-2 font-bold text-sm flex items-center justify-center shadow ${checked ? 'bg-rose-600 border-white text-white' : 'bg-white/90 border-stone-400 text-transparent'}">✓</button>`
+              : `<button onclick="event.stopPropagation(); confirmDeletePostPhoto('${post.id}', ${idx})"
                     title="Xóa ảnh này"
-                    class="absolute top-2 right-2 w-9 h-9 rounded-full bg-rose-600/90 hover:bg-rose-700 text-white font-bold text-sm shadow flex items-center justify-center">✕</button>
-            <span class="pointer-events-none absolute bottom-2 right-2 bg-black/60 backdrop-blur text-white text-xs font-semibold px-2.5 py-1 rounded-lg">${ph.size.replace(' (Ảnh gốc)', '')}</span>
-          </div>`).join('');
-
-        const commentsHtml = post.comments.map((c, cIdx) => `
-          <div class="bg-cream border border-stone-200/80 rounded-2xl px-3.5 py-2.5 text-base flex items-start justify-between gap-2">
-            <div><span class="font-bold text-warm-700">${c.author}:</span><span class="text-stone-700 ml-1">${c.text}</span></div>
-            <button onclick="deleteComment('${post.id}', ${cIdx})" title="Xóa bình luận" class="w-7 h-7 rounded-full hover:bg-rose-100 text-stone-400 hover:text-rose-600 font-bold text-xs shrink-0 flex items-center justify-center">✕</button>
-          </div>`).join('');
-
+                    class="absolute top-2 right-2 w-9 h-9 rounded-full bg-rose-600/90 hover:bg-rose-700 text-white font-bold text-sm shadow flex items-center justify-center">✕</button>`}
+          </div>`;
+        }).join('');
+        const loadMoreBtn = remaining > 0
+          ? `<button onclick="showMorePhotos('${pageKey}', ${post.photos.length})" class="w-full py-3 rounded-2xl bg-warm-50 hover:bg-warm-100 border border-warm-200 text-warm-700 font-bold text-sm min-h-[46px]">Xem thêm ${Math.min(PHOTO_PAGE_SIZE, remaining)} ảnh (còn ${remaining} ảnh)</button>`
+          : '';
+        const commentsHtml = (post.comments || []).length
+          ? (post.comments || []).map((c, cIdx) => `
+            <div class="flex items-start justify-between gap-2 bg-cream rounded-2xl px-3.5 py-2.5 border border-stone-200/70">
+              <p class="text-sm sm:text-base text-stone-700 leading-snug"><strong class="text-ink">${c.author}:</strong> ${c.text}</p>
+              <button onclick="deleteComment('${post.id}', ${cIdx})" title="Xóa lời nhắn" class="text-stone-400 hover:text-rose-600 font-bold text-xs px-1.5 py-0.5 shrink-0">✕</button>
+            </div>`).join('')
+          : `<p class="text-sm text-stone-400 italic">Chưa có lời nhắn nào. Hãy là người đầu tiên viết lời nhắn nhé!</p>`;
         return `
           <article class="relative md:pl-16">
             <div class="hidden md:flex absolute left-3.5 top-6 w-6 h-6 rounded-full bg-warm-600 border-4 border-cream shadow items-center justify-center"></div>
@@ -1255,7 +1779,7 @@
                   </div>
                 </div>
                 ${post.caption ? `<p class="text-base sm:text-lg text-stone-700 leading-relaxed">${post.caption}</p>` : ''}
-                ${post.photos.length ? `<div class="grid ${gridClass} gap-2.5 sm:gap-3">${photosHtml}</div>` : `<div class="bg-cream border border-dashed border-stone-300 rounded-2xl p-5 text-center text-stone-500 text-base">Sự kiện chưa có ảnh. Bấm <strong>Sửa sự kiện</strong> để thêm ảnh gốc.</div>`}
+                ${post.photos.length ? `${bulkToolbarHtml}<div class="grid ${gridClass} gap-2.5 sm:gap-3">${photosHtml}</div>${loadMoreBtn}` : `<div class="bg-cream border border-dashed border-stone-300 rounded-2xl p-5 text-center text-stone-500 text-base">Sự kiện chưa có ảnh. Bấm <strong>Sửa sự kiện</strong> để thêm ảnh gốc.</div>`}
                 <div class="pt-3 border-t border-stone-100 space-y-2.5">
                   <p class="text-sm font-bold text-stone-500">Lời nhắn của người thân (${post.comments.length})</p>
                   <div class="space-y-2">${commentsHtml}</div>
@@ -1301,14 +1825,19 @@
       if (!requireLogin('xóa ảnh')) return;
       const post = appState.posts.find(p => p.id === postId);
       if (!post) return;
-      openConfirmModal('Xóa ảnh này', 'Bạn có chắc chắn muốn xóa bức ảnh này khỏi sự kiện?', () => {
+      const targetPhoto = post.photos[photoIdx];
+      openConfirmModal('Xóa ảnh này', 'Bạn có chắc chắn muốn xóa bức ảnh này khỏi sự kiện?', async () => {
+        const auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
+        const ok = await deleteMediaPhotosFromD1('post', postId, targetPhoto, auditNote);
+        if (!ok) return;
         post.photos.splice(photoIdx, 1);
-        post.auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
-        savePosts(); renderTimeline(); showToast('Đã xóa ảnh khỏi sự kiện.');
+        post.auditNote = auditNote;
+        savePosts(true);
+        renderTimeline();
+        showToast('Đã xóa ảnh khỏi sự kiện.');
       });
     }
 
-    // Chỉnh sửa sự kiện
     let editingPostPhotos = [];
     function openEditPostModal(postId) {
       if (!requireLogin('sửa sự kiện')) return;
@@ -1325,6 +1854,10 @@
       document.getElementById('edit-post-modal').classList.remove('hidden');
     }
     function closeEditPostModal() { document.getElementById('edit-post-modal').classList.add('hidden'); }
+    function removeEditingPostPhoto(idx) {
+      editingPostPhotos.splice(idx, 1);
+      renderEditPostPhotos();
+    }
     function renderEditPostPhotos() {
       const box = document.getElementById('ep-photos-list');
       if (!editingPostPhotos.length) {
@@ -1337,49 +1870,81 @@
           <button type="button" onclick="removeEditingPostPhoto(${idx})" class="absolute top-1 right-1 w-7 h-7 rounded-full bg-rose-600 text-white font-bold text-xs flex items-center justify-center shadow">✕</button>
         </div>`).join('');
     }
-    function removeEditingPostPhoto(idx) {
-      editingPostPhotos.splice(idx, 1);
-      renderEditPostPhotos();
-    }
-    function handleEditPostAddPhotos(input) {
-      Array.from(input.files).forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const dataUrl = ev.target.result;
-          const img = new Image();
-          img.onload = () => {
-            editingPostPhotos.push({ url: dataUrl, res: `${img.naturalWidth} x ${img.naturalHeight} px`, size: `${formatBytes(file.size)} (Ảnh gốc)`, name: file.name });
-            renderEditPostPhotos();
-          };
-          img.src = dataUrl;
-        };
-        reader.readAsDataURL(file);
-      });
-      input.value = '';
-    }
-    function handleSaveEditPost(e) {
-      e.preventDefault();
-      const id = document.getElementById('ep-id').value;
-      const post = appState.posts.find(p => p.id === id);
-      if (!post) return;
-      post.title = document.getElementById('ep-title').value.trim();
-      post.year = String(document.getElementById('ep-year').value);
-      post.date = document.getElementById('ep-date').value;
-      post.location = document.getElementById('ep-location').value.trim();
-      post.caption = document.getElementById('ep-caption').value.trim();
-      post.photos = editingPostPhotos;
-      post.auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
-      savePosts(); closeEditPostModal(); renderTimeline(); showToast('Đã lưu thay đổi sự kiện!');
+    async function handleEditPostAddPhotos(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      const btn = document.getElementById('ep-submit-btn');
+      if (btn) { btn.disabled = true; btn.textContent = `Đang tải 0/${files.length} ảnh...`; }
+      try {
+        showToast(`Đang nén & tải song song ${files.length} ảnh lên R2...`);
+        const results = await compressAndUploadFilesParallel(files, {
+          format: 'image/webp',
+          quality: 0.85,
+          maxEdge: 1600,
+          concurrency: 4,
+          onProgress: (done, total) => {
+            if (btn) btn.textContent = `Đang tải ${done}/${total} ảnh...`;
+            showToast(`Đã tải lên R2: ${done}/${total} ảnh`);
+          }
+        });
+        editingPostPhotos.push(...results);
+        renderEditPostPhotos();
+        showToast(`Đã tải xong ${results.length} ảnh! Bấm Lưu thay đổi để hoàn tất.`);
+      } catch (err) {
+        showToast(`Lỗi tải ảnh: ${err.message || 'Vui lòng thử lại'}`);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Lưu thay đổi'; }
+        input.value = '';
+      }
     }
 
-    // ==================== MỤC 2: ẢNH EM BÉ (ĐẦY ĐỦ CRUD) ====================
+    async function handleSaveEditPost(e) {
+      e.preventDefault();
+      if (!requireLogin('sửa sự kiện')) return;
+      const postId = document.getElementById('ep-id').value;
+      const post = appState.posts.find(p => p.id === postId);
+      if (!post) {
+        showToast('Không tìm thấy sự kiện để cập nhật.');
+        return;
+      }
+
+      const btn = document.getElementById('ep-submit-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Đang lưu...'; }
+      try {
+        post.title = document.getElementById('ep-title').value.trim();
+        post.year = String(document.getElementById('ep-year').value || new Date().getFullYear());
+        post.date = document.getElementById('ep-date').value || new Date().toISOString().split('T')[0];
+        post.location = document.getElementById('ep-location').value.trim();
+        post.caption = document.getElementById('ep-caption').value.trim();
+        post.photos = editingPostPhotos.map(p => ({ ...p }));
+        post.auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
+
+        const ok = await savePosts();
+        if (ok !== false) {
+          closeEditPostModal();
+          renderTimeline();
+          showToast('Đã lưu thay đổi sự kiện thành công!');
+        }
+      } catch (err) {
+        showToast(`Lỗi lưu sự kiện: ${err.message || 'Vui lòng thử lại'}`);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Lưu thay đổi'; }
+      }
+    }
+
+    // ==================== MỤC 2: ẢNH EM BÉ ====================
     function renderBabies() {
       const listView = document.getElementById('babies-list-view');
       const detailView = document.getElementById('baby-detail-view');
       if (!appState.selectedBabyId) {
         listView.classList.remove('hidden');
         detailView.classList.add('hidden');
-        document.getElementById('babies-grid').innerHTML = appState.babies.map(baby => {
+        const sortedBabies = [...appState.babies].sort((a, b) => {
+          const ta = a.dob ? new Date(a.dob).getTime() : 0;
+          const tb = b.dob ? new Date(b.dob).getTime() : 0;
+          return tb - ta;
+        });
+        document.getElementById('babies-grid').innerHTML = sortedBabies.map(baby => {
           const totalPhotos = baby.milestones.reduce((s, m) => s + m.photos.length, 0);
           const isLeaf = baby.color === 'leaf';
           return `
@@ -1390,7 +1955,7 @@
                   <span class="inline-block px-3 py-1 rounded-full ${isLeaf ? 'bg-leaf-100 text-leaf-700' : 'bg-warm-100 text-warm-700'} text-sm font-extrabold mb-1.5">${calculateAgeLabel(baby.dob)}</span>
                   <h3 class="text-2xl font-extrabold text-ink truncate">${baby.nickname}</h3>
                   <p class="text-base text-stone-600 font-medium truncate">${baby.fullname}</p>
-                  <p class="text-sm text-stone-500 mt-1.5 font-semibold">${baby.milestones.length} cột mốc • ${totalPhotos} ảnh gốc</p>
+                  <p class="text-sm text-stone-500 mt-1.5 font-semibold">${baby.milestones.length} cột mốc • ${totalPhotos} ảnh</p>
                   ${baby.auditNote ? `<p class="text-xs font-semibold text-emerald-700/90 mt-1.5 bg-emerald-50 inline-block px-2.5 py-0.5 rounded-lg border border-emerald-200/70">📝 ${baby.auditNote}</p>` : ''}
                 </div>
               </div>
@@ -1426,30 +1991,42 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <h3 class="text-xl font-extrabold text-ink">${ms.title}</h3>
-                    <p class="text-sm font-semibold text-warm-700">${ms.age} • ${ms.photos.length} ảnh gốc</p>
+                    <p class="text-sm font-semibold text-warm-700">${ms.age} • ${ms.photos.length} ảnh</p>
                     ${ms.note ? `<p class="text-base text-stone-600 mt-1">${ms.note}</p>` : ''}
                     ${ms.auditNote ? `<p class="text-xs font-semibold text-emerald-700/90 mt-1.5 bg-emerald-50 inline-block px-2.5 py-0.5 rounded-lg border border-emerald-200/70">📝 ${ms.auditNote}</p>` : ''}
-                  </div>
-                  <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <label class="cursor-pointer inline-flex items-center gap-1.5 bg-leaf-600 hover:bg-leaf-700 text-white font-bold text-sm px-4 py-2.5 rounded-2xl shadow-sm min-h-[44px]">
-                      <input type="file" accept="image/*" multiple class="hidden" onchange="handleQuickAddMilestonePhotos('${baby.id}', '${ms.id}', this)">
-                      + Thêm ảnh gốc
-                    </label>
-                    <button onclick="openEditMilestoneModal('${ms.id}')" class="px-3.5 py-2.5 rounded-2xl bg-warm-50 hover:bg-warm-100 border border-warm-200 text-warm-700 font-bold text-sm min-h-[44px]">Sửa cột mốc</button>
-                    <button onclick="confirmDeleteMilestone('${baby.id}', '${ms.id}')" class="px-3.5 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-sm min-h-[44px]">Xóa cột mốc</button>
-                  </div>
-                </div>
-                ${ms.photos.length ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${ms.photos.map((ph, idx) => `
-                  <div class="relative aspect-square rounded-2xl overflow-hidden bg-stone-200 group">
-                    <img src="${ph.url}"
-                         onclick='openLightbox(${JSON.stringify(ms.photos).replace(/'/g, "&#39;")}, ${idx}, ${JSON.stringify(baby.nickname + " - " + ms.title).replace(/'/g, "&#39;")}, { type: "milestone", babyId: "${baby.id}", msId: "${ms.id}" })'
-                         class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform">
-                    <button onclick="event.stopPropagation(); confirmDeleteMilestonePhoto('${baby.id}', '${ms.id}', ${idx})"
+                ${(() => {
+                  if (!ms.photos.length) return `<div class="bg-cream border border-dashed border-stone-300 rounded-2xl p-6 text-center text-stone-500 text-base">Chưa có ảnh nào trong cột mốc này. Bấm nút <strong>+ Thêm ảnh gốc</strong> để thêm nhé!</div>`;
+                  const msKey = `ms_${ms.id}`;
+                  const msLimit = getPhotoLimit(msKey);
+                  const visibleMsPhotos = ms.photos.slice(0, msLimit);
+                  const msRemaining = Math.max(0, ms.photos.length - visibleMsPhotos.length);
+                  const isBulk = appState.bulkSelectKey === msKey;
+                  const visibleTokens = visibleMsPhotos.map((ph, idx) => getBulkToken(ph, idx));
+                  const toolbar = renderBulkToolbar(msKey, visibleTokens, 'milestone', ms.id, baby.id);
+                  const grid = visibleMsPhotos.map((ph, idx) => {
+                    const token = getBulkToken(ph, idx);
+                    const checked = isBulk && appState.bulkSelectedIds.has(token);
+                    const escapedToken = token.replace(/'/g, "\\'");
+                    const clickAction = isBulk
+                      ? `toggleBulkPhoto('${msKey}', '${escapedToken}')`
+                      : `openLightbox(${JSON.stringify(ms.photos).replace(/'/g, "&#39;")}, ${idx}, ${JSON.stringify(baby.nickname + " - " + ms.title).replace(/'/g, "&#39;")}, { type: "milestone", babyId: "${baby.id}", msId: "${ms.id}" })`;
+                    return `
+                  <div class="relative aspect-square rounded-2xl overflow-hidden bg-stone-200 group ${checked ? 'ring-4 ring-rose-500 ring-offset-2' : ''}">
+                    <img src="${ph.url}" loading="lazy" decoding="async"
+                         onclick='${clickAction}'
+                         class="w-full h-full object-cover cursor-pointer ${isBulk ? (checked ? 'opacity-80 scale-95' : 'opacity-95') : 'group-hover:scale-105'} transition-all">
+                    ${isBulk
+                      ? `<button type="button" onclick="event.stopPropagation(); toggleBulkPhoto('${msKey}', '${escapedToken}')" class="absolute top-1.5 left-1.5 w-7 h-7 rounded-full border-2 font-bold text-xs flex items-center justify-center shadow ${checked ? 'bg-rose-600 border-white text-white' : 'bg-white/90 border-stone-400 text-transparent'}">✓</button>`
+                      : `<button onclick="event.stopPropagation(); confirmDeleteMilestonePhoto('${baby.id}', '${ms.id}', ${idx})"
                             title="Xóa ảnh này"
-                            class="absolute top-1.5 right-1.5 w-8 h-8 rounded-full bg-rose-600/90 hover:bg-rose-700 text-white font-bold text-xs shadow flex items-center justify-center">✕</button>
-                    <span class="pointer-events-none absolute bottom-1.5 right-1.5 bg-black/60 text-white text-xs font-semibold px-2 py-0.5 rounded">${ph.size.replace(' (Ảnh gốc)', '')}</span>
-                  </div>`).join('')}</div>`
-                : `<div class="bg-cream border border-dashed border-stone-300 rounded-2xl p-6 text-center text-stone-500 text-base">Chưa có ảnh nào trong cột mốc này. Bấm nút <strong>+ Thêm ảnh gốc</strong> để thêm nhé!</div>`}
+                            class="absolute top-1.5 right-1.5 w-8 h-8 rounded-full bg-rose-600/90 hover:bg-rose-700 text-white font-bold text-xs shadow flex items-center justify-center">✕</button>`}
+                  </div>`;
+                  }).join('');
+                  const moreBtn = msRemaining > 0
+                    ? `<button onclick="showMorePhotos('${msKey}', ${ms.photos.length})" class="w-full mt-3 py-3 rounded-2xl bg-leaf-50 hover:bg-leaf-100 border border-leaf-200 text-leaf-700 font-bold text-sm min-h-[46px]">Xem thêm ${Math.min(PHOTO_PAGE_SIZE, msRemaining)} ảnh (còn ${msRemaining} ảnh)</button>`
+                    : '';
+                  return `${toolbar}<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${grid}</div>${moreBtn}`;
+                })()}
               </div>`).join('')}
           </div>`;
       }
@@ -1496,165 +2073,122 @@
       reader.readAsDataURL(file);
       input.value = '';
     }
-    function closeAddBabyModal() { document.getElementById('add-baby-modal').classList.add('hidden'); }
-    function handleAddBabySubmit(e) {
-      e.preventDefault();
-      const editId = document.getElementById('edit-baby-id').value;
-      const nickname = document.getElementById('new-baby-nickname').value.trim();
-      const fullname = document.getElementById('new-baby-fullname').value.trim();
-      const dob = document.getElementById('new-baby-dob').value;
-      if (editId) {
-        const baby = appState.babies.find(b => b.id === editId);
-        if (baby) {
-          baby.nickname = nickname; baby.fullname = fullname; baby.dob = dob;
-          if (appState.pendingBabyAvatarDataUrl) baby.avatar = appState.pendingBabyAvatarDataUrl;
-          baby.auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
-          showToast('Đã cập nhật thông tin em bé!');
-        }
-      } else {
-        appState.babies.push({
-          id: 'b' + Date.now(), nickname, fullname, dob,
-          avatar: appState.pendingBabyAvatarDataUrl || 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=400&q=80',
-          color: 'warm',
-          auditNote: `Thêm bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`,
-          milestones: [{ id: 'ms' + Date.now(), title: 'Sơ sinh (0-2 tháng)', age: '0 - 2 tháng', note: '', photos: [] }]
-        });
-        showToast('Đã tạo thư mục cho em bé mới!');
-      }
-      saveBabies(); e.target.reset(); closeAddBabyModal(); renderBabies();
-    }
-
-    function openAddMilestoneModal() {
-      if (!requireLogin('thêm cột mốc mới')) return;
-      document.getElementById('edit-ms-id').value = '';
-      document.getElementById('ms-modal-title').textContent = 'Thêm Cột Mốc Phát Triển';
-      document.getElementById('ms-modal-submit-btn').textContent = 'Lưu cột mốc';
-      document.getElementById('new-ms-title').value = '';
-      document.getElementById('new-ms-age').value = '';
-      document.getElementById('new-ms-note').value = '';
-      document.getElementById('add-milestone-modal').classList.remove('hidden');
-    }
-    function openEditMilestoneModal(msId) {
-      if (!requireLogin('sửa cột mốc')) return;
-      const baby = appState.babies.find(b => b.id === appState.selectedBabyId);
-      const ms = baby?.milestones.find(m => m.id === msId);
-      if (!ms) return;
-      document.getElementById('edit-ms-id').value = ms.id;
-      document.getElementById('ms-modal-title').textContent = 'Sửa Cột Mốc Phát Triển';
-      document.getElementById('ms-modal-submit-btn').textContent = 'Lưu thay đổi';
-      document.getElementById('new-ms-title').value = ms.title;
-      document.getElementById('new-ms-age').value = ms.age;
-      document.getElementById('new-ms-note').value = ms.note || '';
-      document.getElementById('add-milestone-modal').classList.remove('hidden');
-    }
-    function closeAddMilestoneModal() { document.getElementById('add-milestone-modal').classList.add('hidden'); }
-    function handleAddMilestoneSubmit(e) {
-      e.preventDefault();
-      const baby = appState.babies.find(b => b.id === appState.selectedBabyId);
-      if (!baby) return;
-      const editMsId = document.getElementById('edit-ms-id').value;
-      const title = document.getElementById('new-ms-title').value.trim();
-      const age = document.getElementById('new-ms-age').value.trim();
-      const note = document.getElementById('new-ms-note').value.trim();
-      if (editMsId) {
-        const ms = baby.milestones.find(m => m.id === editMsId);
-        if (ms) { ms.title = title; ms.age = age; ms.note = note; ms.auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`; showToast('Đã cập nhật cột mốc!'); }
-      } else {
-        baby.milestones.push({ id: 'ms' + Date.now(), title, age, note, photos: [], auditNote: `Thêm bởi ${getCurrentActorName()} • ${getNowTimeLabel()}` });
-        showToast('Đã thêm cột mốc phát triển mới!');
-      }
-      saveBabies(); e.target.reset(); closeAddMilestoneModal(); renderBabies();
-    }
-    function confirmDeleteMilestone(babyId, msId) {
-      if (!requireLogin('xóa cột mốc')) return;
-      const baby = appState.babies.find(b => b.id === babyId);
-      const ms = baby?.milestones.find(m => m.id === msId);
-      if (!ms) return;
-      openConfirmModal('Xóa cột mốc', `Bạn có chắc chắn muốn xóa cột mốc "${ms.title}" và các ảnh bên trong?`, () => {
-        baby.milestones = baby.milestones.filter(m => m.id !== msId);
-        saveBabies(); renderBabies(); showToast('Đã xóa cột mốc.');
-      });
-    }
-    function confirmDeleteMilestonePhoto(babyId, msId, photoIdx) {
-      if (!requireLogin('xóa ảnh')) return;
-      const baby = appState.babies.find(b => b.id === babyId);
-      const ms = baby?.milestones.find(m => m.id === msId);
-      if (!ms) return;
-      openConfirmModal('Xóa ảnh này', 'Bạn có chắc chắn muốn xóa ảnh này khỏi cột mốc của bé?', () => {
-        ms.photos.splice(photoIdx, 1);
-        ms.auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
-        saveBabies(); renderBabies(); showToast('Đã xóa ảnh khỏi cột mốc.');
-      });
-    }
-    function handleQuickAddMilestonePhotos(babyId, msId, input) {
+    async function handleQuickAddMilestonePhotos(babyId, msId, input) {
       if (!requireLogin('thêm ảnh gốc')) { input.value = ''; return; }
       const baby = appState.babies.find(b => b.id === babyId);
       const ms = baby?.milestones.find(m => m.id === msId);
       if (!ms) return;
-      const files = Array.from(input.files);
-      let loaded = 0;
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const dataUrl = ev.target.result;
-          const img = new Image();
-          img.onload = () => {
-            ms.photos.unshift({ url: dataUrl, res: `${img.naturalWidth} x ${img.naturalHeight} px`, size: `${formatBytes(file.size)} (Ảnh gốc)`, name: file.name });
-            loaded++;
-            if (loaded === files.length) {
-              ms.auditNote = `Thêm ảnh bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
-              saveBabies(); renderBabies(); showToast(`Đã thêm ${files.length} ảnh gốc vào "${ms.title}"!`);
-            }
-          };
-          img.src = dataUrl;
-        };
-        reader.readAsDataURL(file);
-      });
-      input.value = '';
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      try {
+        showToast(`Đang nén & tải song song ${files.length} ảnh lên R2...`);
+        const results = await compressAndUploadFilesParallel(files, {
+          format: 'image/webp',
+          quality: 0.85,
+          maxEdge: 1600,
+          concurrency: 4,
+          onProgress: (done, total) => showToast(`Đang tải lên R2: ${done}/${total} ảnh`)
+        });
+        const auditNote = `Thêm ảnh bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
+        let savedPhotos = results;
+        let usedFallback = false;
+        try {
+          savedPhotos = await addMediaPhotosToD1('milestone', ms.id, results, auditNote);
+        } catch (err) {
+          usedFallback = true;
+        }
+        ms.photos.unshift(...savedPhotos);
+        ms.auditNote = auditNote;
+        await saveBabies(!usedFallback);
+        renderBabies();
+        showToast(`Đã tải xong ${savedPhotos.length} ảnh vào "${ms.title}"!`);
+      } catch (err) {
+        showToast(`Lỗi tải ảnh: ${err.message || 'Vui lòng thử lại'}`);
+      } finally {
+        input.value = '';
+      }
     }
-
-    // ==================== MỤC 2B: ALBUM (ĐẦY ĐỦ CRUD) ====================
+    // ==================== MỤC 2B: ALBUM ẢNH ====================
     function renderAlbums() {
       const listView = document.getElementById('albums-list-view');
       const detailView = document.getElementById('album-detail-view');
+      const gridEl = document.getElementById('albums-grid');
+      if (!listView || !detailView || !gridEl) return;
+
       if (!appState.selectedAlbumId) {
         listView.classList.remove('hidden');
         detailView.classList.add('hidden');
         if (!appState.albums.length) {
-          document.getElementById('albums-grid').innerHTML = `<div class="col-span-full bg-white rounded-3xl border border-dashed border-stone-300 p-10 text-center text-stone-500 text-lg font-medium">Chưa có album nào. Bấm <strong>Tạo album mới</strong> để bắt đầu gom ảnh nhé!</div>`;
+          gridEl.innerHTML = `<div class="col-span-full bg-white rounded-3xl border border-dashed border-stone-300 p-10 text-center text-stone-500 text-lg font-medium">Chưa có album nào. Bấm <strong>Tạo album mới</strong> để bắt đầu nhé!</div>`;
           return;
         }
-        document.getElementById('albums-grid').innerHTML = appState.albums.map(al => `
-          <div class="group bg-white rounded-3xl border-2 border-stone-200 hover:border-warm-600 shadow-sm hover:shadow-md overflow-hidden transition-all flex flex-col">
-            <div onclick="openAlbumDetail('${al.id}')" class="relative aspect-[16/10] bg-stone-200 overflow-hidden cursor-pointer">
-              <img src="${al.cover}" alt="${al.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-              <span class="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur text-white text-xs font-bold px-3 py-1 rounded-full">${al.photos.length} ảnh gốc</span>
-            </div>
-            <div class="p-5 flex-1 flex flex-col gap-3">
-              <div onclick="openAlbumDetail('${al.id}')" class="cursor-pointer flex-1">
-                ${al.dateLabel ? `<span class="inline-block px-2.5 py-0.5 rounded-full bg-warm-100 text-warm-700 text-xs font-extrabold mb-1.5">${al.dateLabel}</span>` : ''}
-                <h3 class="text-xl font-extrabold text-ink leading-snug line-clamp-1">${al.title}</h3>
-                ${al.description ? `<p class="text-sm text-stone-600 mt-1 line-clamp-2">${al.description}</p>` : ''}
-                ${al.auditNote ? `<p class="text-[11px] font-semibold text-emerald-700/90 mt-1.5 bg-emerald-50 inline-block px-2 py-0.5 rounded-lg border border-emerald-200/70">📝 ${al.auditNote}</p>` : ''}
+        gridEl.innerHTML = appState.albums.map(al => {
+          const count = (al.photos || []).length;
+          return `
+            <div class="group bg-white rounded-3xl border-2 border-stone-200 hover:border-warm-600 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+              <div onclick="openAlbumDetail('${al.id}')" class="cursor-pointer relative aspect-[4/3] bg-stone-200 overflow-hidden">
+                <img src="${al.cover || 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80'}" alt="${al.title}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <span class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-ink/75 text-white text-xs font-bold backdrop-blur">${count} ảnh</span>
               </div>
-              <div class="flex items-center gap-2 pt-3 border-t border-stone-100">
-                <button onclick="openAlbumDetail('${al.id}')" class="flex-1 py-2.5 rounded-2xl bg-warm-50 hover:bg-warm-100 text-warm-700 font-bold text-sm min-h-[44px]">Mở album</button>
-                <button onclick="openEditAlbumModal('${al.id}')" class="px-3.5 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm min-h-[44px]">Sửa</button>
-                <button onclick="confirmDeleteAlbum('${al.id}')" class="px-3.5 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm min-h-[44px]">Xóa</button>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                <div onclick="openAlbumDetail('${al.id}')" class="cursor-pointer">
+                  ${al.dateLabel ? `<span class="inline-block px-2.5 py-0.5 rounded-full bg-warm-50 text-warm-700 text-xs font-bold mb-1.5">${al.dateLabel}</span>` : ''}
+                  <h3 class="text-xl font-extrabold text-ink leading-snug line-clamp-2">${al.title}</h3>
+                  ${al.description ? `<p class="text-sm text-stone-600 mt-1 line-clamp-2">${al.description}</p>` : ''}
+                  ${al.auditNote ? `<p class="text-[11px] font-semibold text-emerald-700/90 mt-2 bg-emerald-50 inline-block px-2 py-0.5 rounded-lg border border-emerald-200/70">📝 ${al.auditNote}</p>` : ''}
+                </div>
+                <div class="flex items-center gap-2 border-t border-stone-100 pt-3">
+                  <button onclick="openAlbumDetail('${al.id}')" class="flex-1 py-2.5 rounded-2xl bg-warm-50 hover:bg-warm-100 text-warm-700 font-bold text-sm min-h-[42px]">Mở album</button>
+                  <button onclick="openEditAlbumModal('${al.id}')" class="px-3.5 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm min-h-[42px]">Sửa</button>
+                  <button onclick="confirmDeleteAlbum('${al.id}')" class="px-3.5 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm min-h-[42px]">Xóa</button>
+                </div>
               </div>
-            </div>
-          </div>`).join('');
+            </div>`;
+        }).join('');
       } else {
         const al = appState.albums.find(a => a.id === appState.selectedAlbumId);
         if (!al) { appState.selectedAlbumId = null; renderAlbums(); return; }
         listView.classList.add('hidden');
         detailView.classList.remove('hidden');
+
+        const photos = al.photos || [];
+        const alKey = `al_${al.id}`;
+        const alLimit = getPhotoLimit(alKey);
+        const visiblePhotos = photos.slice(0, alLimit);
+        const remaining = Math.max(0, photos.length - visiblePhotos.length);
+        const isBulk = appState.bulkSelectKey === alKey;
+        const visibleTokens = visiblePhotos.map((ph, idx) => getBulkToken(ph, idx));
+        const toolbar = photos.length ? renderBulkToolbar(alKey, visibleTokens, 'album', al.id) : '';
+        const gridHtml = photos.length
+          ? visiblePhotos.map((ph, idx) => {
+              const token = getBulkToken(ph, idx);
+              const checked = isBulk && appState.bulkSelectedIds.has(token);
+              const escapedToken = token.replace(/'/g, "\\'");
+              const clickAction = isBulk
+                ? `toggleBulkPhoto('${alKey}', '${escapedToken}')`
+                : `openLightbox(${JSON.stringify(photos).replace(/'/g, "&#39;")}, ${idx}, ${JSON.stringify(al.title).replace(/'/g, "&#39;")}, { type: "album", albumId: "${al.id}" })`;
+              return `
+                <div class="relative aspect-square rounded-2xl overflow-hidden bg-stone-200 group ${checked ? 'ring-4 ring-rose-500 ring-offset-2' : ''}">
+                  <img src="${ph.url}" loading="lazy" decoding="async"
+                       onclick='${clickAction}'
+                       class="w-full h-full object-cover cursor-pointer ${isBulk ? (checked ? 'opacity-80 scale-95' : 'opacity-95') : 'group-hover:scale-105'} transition-all">
+                  ${isBulk
+                    ? `<button type="button" onclick="event.stopPropagation(); toggleBulkPhoto('${alKey}', '${escapedToken}')" class="absolute top-2 left-2 w-8 h-8 rounded-full border-2 font-bold text-sm flex items-center justify-center shadow ${checked ? 'bg-rose-600 border-white text-white' : 'bg-white/90 border-stone-400 text-transparent'}">✓</button>`
+                    : `<button onclick="event.stopPropagation(); confirmDeleteAlbumPhoto('${al.id}', ${idx})"
+                          title="Xóa ảnh này"
+                          class="absolute top-2 right-2 w-8 h-8 rounded-full bg-rose-600/90 hover:bg-rose-700 text-white font-bold text-xs shadow flex items-center justify-center">✕</button>`}
+                </div>`;
+            }).join('')
+          : '';
+        const moreBtn = remaining > 0
+          ? `<button onclick="showMorePhotos('${alKey}', ${photos.length})" class="w-full mt-3 py-3 rounded-2xl bg-warm-50 hover:bg-warm-100 border border-warm-200 text-warm-700 font-bold text-sm min-h-[46px]">Xem thêm ${Math.min(PHOTO_PAGE_SIZE, remaining)} ảnh (còn ${remaining} ảnh)</button>`
+          : '';
+
         detailView.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-3">
             <button onclick="closeAlbumDetail()" class="inline-flex items-center gap-2 bg-white border border-stone-300 hover:bg-stone-100 px-4 py-3 rounded-2xl font-bold text-base min-h-[48px]">← Quay lại danh sách</button>
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="openEditAlbumModal('${al.id}')" class="inline-flex items-center gap-2 bg-warm-50 hover:bg-warm-100 border border-warm-200 text-warm-700 font-bold text-base px-4 py-3 rounded-2xl min-h-[48px]">Sửa album</button>
-              <button onclick="confirmDeleteAlbum('${al.id}')" class="inline-flex items-center gap-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-base px-4 py-3 rounded-2xl min-h-[48px]">Xóa album</button>
               <label class="cursor-pointer inline-flex items-center gap-2 bg-leaf-600 hover:bg-leaf-700 text-white font-bold text-base px-5 py-3 rounded-2xl shadow min-h-[48px]">
                 <input type="file" accept="image/*" multiple class="hidden" onchange="handleAddAlbumPhotos('${al.id}', this)">
                 + Thêm ảnh gốc
@@ -1662,28 +2196,19 @@
             </div>
           </div>
           <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5 shadow-sm">
-            <img src="${al.cover}" class="w-24 h-24 rounded-2xl object-cover border-4 border-warm-100 shadow shrink-0">
+            <img src="${al.cover || 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80'}" class="w-24 h-24 rounded-2xl object-cover border-4 border-warm-100 shadow shrink-0">
             <div>
-              ${al.dateLabel ? `<span class="inline-block px-3 py-1 rounded-full bg-warm-100 text-warm-700 text-sm font-extrabold mb-1.5">${al.dateLabel}</span>` : ''}
+              ${al.dateLabel ? `<span class="inline-block px-3 py-1 rounded-full bg-warm-100 text-warm-700 text-xs font-extrabold mb-1.5">${al.dateLabel}</span>` : ''}
               <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">${al.title}</h2>
               ${al.description ? `<p class="text-base text-stone-600 mt-1">${al.description}</p>` : ''}
-              <p class="text-sm font-semibold text-stone-500 mt-1">${al.photos.length} ảnh gốc</p>
+              <p class="text-sm text-stone-500 font-semibold mt-1">${photos.length} ảnh</p>
             </div>
           </div>
-          ${al.photos.length ? `<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">${al.photos.map((ph, idx) => `
-            <div class="relative aspect-square rounded-2xl overflow-hidden bg-stone-200 group shadow-sm">
-              <img src="${ph.url}"
-                   onclick='openLightbox(${JSON.stringify(al.photos).replace(/'/g, "&#39;")}, ${idx}, ${JSON.stringify(al.title).replace(/'/g, "&#39;")}, { type: "album", albumId: "${al.id}" })'
-                   class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform">
-              <button onclick="event.stopPropagation(); confirmDeleteAlbumPhoto('${al.id}', ${idx})"
-                      title="Xóa ảnh này"
-                      class="absolute top-2 right-2 w-8 h-8 rounded-full bg-rose-600/90 hover:bg-rose-700 text-white font-bold text-xs shadow flex items-center justify-center">✕</button>
-              <span class="pointer-events-none absolute bottom-2 right-2 bg-black/60 text-white text-xs font-semibold px-2 py-0.5 rounded">${ph.size.replace(' (Ảnh gốc)', '')}</span>
-            </div>`).join('')}</div>`
-          : `<div class="bg-white border border-dashed border-stone-300 rounded-3xl p-10 text-center text-stone-500 text-base">Album này chưa có ảnh nào. Bấm nút <strong>+ Thêm ảnh gốc</strong> ở góc trên để thêm ảnh nhé!</div>`}
+          ${photos.length ? `${toolbar}<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${gridHtml}</div>${moreBtn}` : `<div class="bg-white border border-dashed border-stone-300 rounded-3xl p-8 text-center text-stone-500 text-base">Album chưa có ảnh nào. Bấm nút <strong>+ Thêm ảnh gốc</strong> để thêm nhé!</div>`}
         `;
       }
     }
+
     function openAlbumDetail(id) { appState.selectedAlbumId = id; renderAlbums(); }
     function closeAlbumDetail() { appState.selectedAlbumId = null; renderAlbums(); }
 
@@ -1727,222 +2252,268 @@
       reader.readAsDataURL(file);
       input.value = '';
     }
-    function handleAlbumSubmit(e) {
+    async function handleAlbumSubmit(e) {
       e.preventDefault();
+      if (!requireLogin('lưu album')) return;
       const editId = document.getElementById('edit-album-id').value;
       const title = document.getElementById('album-title-input').value.trim();
       const dateLabel = document.getElementById('album-date-input').value.trim();
       const description = document.getElementById('album-desc-input').value.trim();
+      const auditNote = `${editId ? 'Sửa' : 'Tạo'} bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
+
       if (editId) {
         const al = appState.albums.find(a => a.id === editId);
         if (al) {
-          al.title = title; al.dateLabel = dateLabel; al.description = description;
+          al.title = title;
+          al.dateLabel = dateLabel;
+          al.description = description;
           if (appState.pendingAlbumCoverDataUrl) al.cover = appState.pendingAlbumCoverDataUrl;
-          al.auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
-          showToast('Đã cập nhật thông tin album!');
+          al.auditNote = auditNote;
         }
       } else {
         appState.albums.unshift({
-          id: 'al' + Date.now(), title, dateLabel, description,
+          id: 'al' + Date.now(),
+          title,
+          dateLabel,
+          description,
           cover: appState.pendingAlbumCoverDataUrl || 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80',
-          auditNote: `Thêm bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`,
-          photos: []
+          photos: [],
+          auditNote
         });
-        showToast('Đã tạo album mới!');
       }
-      saveAlbums(); e.target.reset(); closeAlbumModal(); renderAlbums();
+      await saveAlbums();
+      closeAlbumModal();
+      renderAlbums();
+      showToast(editId ? 'Đã cập nhật album!' : 'Đã tạo album mới!');
     }
     function confirmDeleteAlbum(albumId) {
       if (!requireLogin('xóa album')) return;
       const al = appState.albums.find(a => a.id === albumId);
       if (!al) return;
-      openConfirmModal('Xóa album', `Bạn có chắc chắn muốn xóa album "${al.title}" và toàn bộ ảnh bên trong?`, () => {
+      openConfirmModal('Xóa album', `Bạn có chắc chắn muốn xóa album "${al.title}" và toàn bộ ảnh bên trong?`, async () => {
         appState.albums = appState.albums.filter(a => a.id !== albumId);
         if (appState.selectedAlbumId === albumId) appState.selectedAlbumId = null;
-        saveAlbums(); renderAlbums(); showToast('Đã xóa album.');
+        await saveAlbums();
+        renderAlbums();
+        showToast('Đã xóa album.');
       });
+    }
+    async function handleAddAlbumPhotos(albumId, input) {
+      if (!requireLogin('thêm ảnh vào album')) { input.value = ''; return; }
+      const al = appState.albums.find(a => a.id === albumId);
+      if (!al) return;
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      try {
+        showToast(`Đang nén & tải song song ${files.length} ảnh lên R2...`);
+        const results = await compressAndUploadFilesParallel(files, {
+          format: 'image/webp',
+          quality: 0.85,
+          maxEdge: 1600,
+          concurrency: 4,
+          onProgress: (done, total) => showToast(`Đang tải lên R2: ${done}/${total} ảnh`)
+        });
+        const auditNote = `Thêm ảnh bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
+        let savedPhotos = results;
+        let usedFallback = false;
+        try {
+          savedPhotos = await addMediaPhotosToD1('album', al.id, results, auditNote);
+        } catch (err) {
+          usedFallback = true;
+        }
+        al.photos.unshift(...savedPhotos);
+        al.auditNote = auditNote;
+        await saveAlbums(!usedFallback);
+        renderAlbums();
+        showToast(`Đã thêm ${savedPhotos.length} ảnh vào album "${al.title}"!`);
+      } catch (err) {
+        showToast(`Lỗi tải ảnh: ${err.message || 'Vui lòng thử lại'}`);
+      } finally {
+        input.value = '';
+      }
     }
     function confirmDeleteAlbumPhoto(albumId, photoIdx) {
       if (!requireLogin('xóa ảnh')) return;
       const al = appState.albums.find(a => a.id === albumId);
       if (!al) return;
-      openConfirmModal('Xóa ảnh này', 'Bạn có chắc chắn muốn xóa ảnh này khỏi album?', () => {
+      const targetPhoto = al.photos[photoIdx];
+      openConfirmModal('Xóa ảnh này', 'Bạn có chắc chắn muốn xóa bức ảnh này khỏi album?', async () => {
+        const auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
+        const ok = await deleteMediaPhotosFromD1('album', albumId, targetPhoto, auditNote);
+        if (!ok) return;
         al.photos.splice(photoIdx, 1);
-        al.auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
-        saveAlbums(); renderAlbums(); showToast('Đã xóa ảnh khỏi album.');
+        al.auditNote = auditNote;
+        saveAlbums(true);
+        renderAlbums();
+        showToast('Đã xóa ảnh khỏi album.');
       });
-    }
-    function handleAddAlbumPhotos(albumId, input) {
-      if (!requireLogin('thêm ảnh gốc vào album')) { input.value = ''; return; }
-      const al = appState.albums.find(a => a.id === albumId);
-      if (!al) return;
-      const files = Array.from(input.files);
-      let loaded = 0;
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const dataUrl = ev.target.result;
-          const img = new Image();
-          img.onload = () => {
-            al.photos.unshift({ url: dataUrl, res: `${img.naturalWidth} x ${img.naturalHeight} px`, size: `${formatBytes(file.size)} (Ảnh gốc)`, name: file.name });
-            loaded++;
-            if (loaded === files.length) {
-              al.auditNote = `Thêm ảnh bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
-              saveAlbums(); renderAlbums(); showToast(`Đã thêm ${files.length} ảnh gốc vào "${al.title}"!`);
-            }
-          };
-          img.src = dataUrl;
-        };
-        reader.readAsDataURL(file);
-      });
-      input.value = '';
     }
 
-    // ==================== MỤC 3: SƠ ĐỒ PHẢ HỆ KHOA HỌC 6 ĐỜI ====================
-    let treeScale = 0.8, treeX = 0, treeY = 0, isDragging = false, startX = 0, startY = 0;
+    let treeScale = 0.78, treeX = 0, treeY = 0, isDragging = false, startX = 0, startY = 0;
 
     function getMemberById(id) {
       return appState.treeMembers.find(m => m.id === id) || null;
     }
 
-    function renderPersonCard(m) {
+    function renderMemberCard(m) {
+      const safeName = String(m.name || '').replace(/'/g, "\\'");
+      const safeRole = String(m.role || '').replace(/'/g, "\\'");
       return `
-        <div id="node-${m.id}" data-member-id="${m.id}" onclick="openMemberModal('${m.id}')"
-             class="tree-node-card cursor-pointer bg-white rounded-2xl border-2 border-stone-200 hover:border-warm-600 p-3 w-40 sm:w-44 text-center shadow-sm select-none shrink-0">
-          <img src="${m.avatar}" alt="${m.name}"
-               onclick="event.stopPropagation(); openAvatarActionModal('${m.id}')"
-               title="Nhấp để xem ảnh hoặc mở album"
-               class="w-16 h-16 rounded-full object-cover mx-auto border-4 border-warm-100 hover:border-warm-500 shadow mb-1.5 cursor-zoom-in transition-all">
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-warm-50 text-warm-700 text-xs font-extrabold mb-1">${m.role}</span>
-          <h4 class="text-sm sm:text-base font-extrabold text-ink leading-tight line-clamp-2">${m.name}</h4>
-          <p class="text-xs text-stone-500 font-semibold mt-0.5">${m.years}</p>
-          ${m.auditNote ? `<p class="text-[10px] text-emerald-700 font-semibold mt-1 line-clamp-1" title="${m.auditNote}">${m.auditNote}</p>` : ''}
+        <div id="node-${m.id}"
+             onclick="openMemberModal('${m.id}')"
+             class="tree-node-card cursor-pointer w-[164px] bg-white rounded-2xl border-2 border-emerald-200 hover:border-warm-600 p-3 shadow-sm flex flex-col items-center text-center gap-1.5 select-none">
+          <img src="${m.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80'}"
+               alt="${safeName}"
+               class="w-16 h-16 rounded-full object-cover border-2 border-warm-100 shadow-sm shrink-0">
+          <p class="text-sm font-extrabold text-ink leading-tight line-clamp-2">${m.name}</p>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-warm-50 text-warm-700 text-[11px] font-bold">${m.role || 'Thành viên'}</span>
+          <p class="text-xs text-stone-500 font-semibold">${m.years || ''}</p>
         </div>`;
     }
 
-    // ==================== XỬ LÝ NHẤP VÀO AVATAR TRONG CÂY GIA PHẢ ====================
-    let activeAvatarMemberId = null;
-    let matchedMemberAlbumId = null;
-
-    function normalizeTextForMatch(str) {
-      return (str || '').toLowerCase().trim().replace(/\s+/g, ' ');
-    }
-
-    function findMatchingAlbumByName(memberName) {
-      const target = normalizeTextForMatch(memberName);
-      if (!target) return null;
-      return appState.albums.find(al => normalizeTextForMatch(al.title) === target) || null;
-    }
-
-    function openAvatarActionModal(memberId) {
-      const m = getMemberById(memberId);
-      if (!m) return;
-      activeAvatarMemberId = memberId;
-      const matched = findMatchingAlbumByName(m.name);
-      matchedMemberAlbumId = matched ? matched.id : null;
-
-      document.getElementById('aa-avatar-preview').src = m.avatar;
-      document.getElementById('aa-member-name').textContent = m.name;
-      document.getElementById('aa-member-role').textContent = `${m.role} • Đời ${m.gen}`;
-
-      const albumBtn = document.getElementById('aa-open-album-btn');
-      const hint = document.getElementById('aa-album-hint');
-      if (matched) {
-        albumBtn.disabled = false;
-        albumBtn.textContent = `Mở album "${matched.title}"`;
-        hint.classList.add('hidden');
-      } else {
-        albumBtn.disabled = true;
-        albumBtn.textContent = 'Mở album (chưa có album trùng tên)';
-        hint.classList.remove('hidden');
-      }
-      document.getElementById('avatar-action-modal').classList.remove('hidden');
-    }
-
-    function closeAvatarActionModal() {
-      document.getElementById('avatar-action-modal').classList.add('hidden');
-    }
-
-    function viewMemberFullAvatar() {
-      const m = getMemberById(activeAvatarMemberId);
-      if (!m) return;
-      closeAvatarActionModal();
-      openLightbox(
-        [{ url: m.avatar, res: 'Ảnh đại diện', size: 'Gốc', name: `${m.name}.jpg` }],
-        0,
-        `${m.name} (${m.role})`
-      );
-    }
-
-    function openMemberMatchingAlbum() {
-      if (!matchedMemberAlbumId) return;
-      const albumId = matchedMemberAlbumId;
-      closeAvatarActionModal();
-      appState.selectedAlbumId = albumId;
-      switchTab('albums');
-      openAlbumDetail(albumId);
+    function alignGenBadgesOutsideLeft() {
+      const stage = document.getElementById('tree-stage');
+      if (!stage) return;
+      const stageRect = stage.getBoundingClientRect();
+      const s = treeScale || 1;
+      const nodes = Array.from(stage.querySelectorAll('.tree-node-card'));
+      if (!nodes.length) return;
+      let minLeft = Infinity;
+      nodes.forEach(el => {
+        const left = (el.getBoundingClientRect().left - stageRect.left) / s;
+        if (left < minLeft) minLeft = left;
+      });
+      stage.querySelectorAll('.gen-label-badge').forEach(badge => {
+        badge.style.left = Math.max(0, minLeft - 140) + 'px';
+      });
     }
 
     function renderFamilyTree() {
       const root = document.getElementById('tree-render-root');
-      let html = '';
+      if (!root) return;
 
-      for (let g = 1; g <= 6; g++) {
-        const genMembers = appState.treeMembers.filter(m => Number(m.gen) === g);
-        const visited = new Set();
-        const groups = [];
-
-        genMembers.forEach(m => {
-          if (visited.has(m.id)) return;
-          const sp = m.spouseId ? genMembers.find(x => x.id === m.spouseId) : null;
-          if (sp && !visited.has(sp.id)) {
-            visited.add(m.id);
-            visited.add(sp.id);
-            groups.push({ type: 'couple', members: [m, sp] });
-          } else {
-            visited.add(m.id);
-            groups.push({ type: 'single', members: [m] });
-          }
-        });
-
-        const groupsHtml = groups.length
-          ? groups.map(grp => {
-              if (grp.type === 'couple') {
-                const [a, b] = grp.members;
-                return `
-                  <div class="couple-box" id="couple-${a.id}-${b.id}" data-pair="${a.id},${b.id}">
-                    ${renderPersonCard(a)}
-                    <div class="heart-badge" title="Vợ chồng">❤</div>
-                    ${renderPersonCard(b)}
-                  </div>`;
-              }
-              return `<div class="inline-flex items-center">${renderPersonCard(grp.members[0])}</div>`;
-            }).join('')
-          : `<div class="text-sm text-stone-400 italic px-6 py-4 rounded-2xl border border-dashed border-stone-300 bg-white/70">Chưa có thành viên ở đời này</div>`;
-
-        html += `
-          <div class="gen-row" data-gen="${g}">
-            <!-- Nhãn thế hệ bên trái + nút + Thêm người -->
-            <div class="w-40 sm:w-44 shrink-0 bg-cream border-2 border-stone-200 rounded-2xl p-3 shadow-sm flex flex-col gap-2">
-              <div class="text-center">
-                <div class="text-base font-extrabold text-warm-700 leading-none">${GEN_LABELS[g].title}</div>
-              </div>
-              <button onclick="openAddMemberInGen(${g})" class="w-full py-2 px-2.5 rounded-xl bg-leaf-600 hover:bg-leaf-700 active:scale-95 text-white font-bold text-xs sm:text-sm min-h-[40px] shadow-sm transition-all">
-                + Thêm người
-              </button>
-            </div>
-            <!-- Danh sách cặp vợ chồng & thành viên -->
-            <div class="flex items-center justify-center gap-8 flex-1">
-              ${groupsHtml}
-            </div>
+      if (!appState.treeMembers.length) {
+        root.innerHTML = `
+          <div class="bg-white rounded-3xl border border-dashed border-stone-300 p-10 text-center space-y-3 min-w-[300px]">
+            <p class="text-stone-600 font-bold text-lg">Chưa có thành viên nào trong cây gia phả.</p>
+            <button onclick="openAddMemberInGen(1)" class="px-5 py-3 rounded-2xl bg-warm-600 hover:bg-warm-700 text-white font-bold text-sm shadow">
+              + Thêm thành viên đầu tiên
+            </button>
           </div>`;
+        const svg = document.getElementById('tree-svg-layer');
+        if (svg) svg.innerHTML = '';
+        return;
       }
 
-      root.innerHTML = html;
-      requestAnimationFrame(drawTreeConnectors);
+      const byId = new Map(appState.treeMembers.map(m => [m.id, m]));
+      const getBirthYear = (yearsStr) => {
+        const match = String(yearsStr || '').match(/\d{4}/);
+        return match ? parseInt(match[0], 10) : Number.POSITIVE_INFINITY;
+      };
+      const getPairKey = (m) => {
+        const sp = m.spouseId && byId.has(m.spouseId) ? byId.get(m.spouseId) : null;
+        return sp ? [m.id, sp.id].sort().join('|') : m.id;
+      };
+
+      // 1. Gom toàn bộ thành viên thành các "đơn vị gia đình" (cá nhân hoặc cặp vợ chồng)
+      const visited = new Set();
+      const units = new Map();
+      appState.treeMembers.forEach(m => {
+        if (visited.has(m.id)) return;
+        const sp = m.spouseId && byId.has(m.spouseId) && !visited.has(m.spouseId) ? byId.get(m.spouseId) : null;
+        const members = sp ? [m, sp] : [m];
+        members.forEach(x => visited.add(x.id));
+        const key = members.map(x => x.id).sort().join('|');
+        units.set(key, {
+          key,
+          members,
+          isCouple: members.length === 2,
+          gen: Math.min(...members.map(x => Number(x.gen || 1))),
+          children: [],
+          parentUnitKey: null
+        });
+      });
+
+      // Map id thành viên -> key của đơn vị gia đình chứa người đó
+      const memberToUnitKey = new Map();
+      units.forEach(u => u.members.forEach(m => memberToUnitKey.set(m.id, u.key)));
+
+      // 2. Xác định quan hệ Cha/Mẹ -> Con giữa các đơn vị gia đình (chống vòng lặp)
+      units.forEach(u => {
+        const linkMember = u.members.find(m => m.parentId && memberToUnitKey.has(m.parentId));
+        if (linkMember) {
+          const pKey = memberToUnitKey.get(linkMember.parentId);
+          if (pKey && pKey !== u.key) {
+            u.parentUnitKey = pKey;
+            units.get(pKey).children.push(u);
+          }
+        }
+      });
+
+      // Sắp xếp con ruột từ lớn tuổi -> nhỏ tuổi (trái -> phải)
+      const sortUnitChildren = (parentUnit) => {
+        parentUnit.children.sort((a, b) => {
+          const aBlood = a.members.find(m => m.parentId && memberToUnitKey.get(m.parentId) === parentUnit.key) || a.members[0];
+          const bBlood = b.members.find(m => m.parentId && memberToUnitKey.get(m.parentId) === parentUnit.key) || b.members[0];
+          return getBirthYear(aBlood?.years) - getBirthYear(bBlood?.years);
+        });
+      };
+      units.forEach(sortUnitChildren);
+
+      // 3. Lấy các gốc cây (đời cao nhất không có cha/mẹ trong dữ liệu)
+      const roots = Array.from(units.values())
+        .filter(u => !u.parentUnitKey)
+        .sort((a, b) => a.gen - b.gen || getBirthYear(a.members[0]?.years) - getBirthYear(b.members[0]?.years));
+
+      const rendered = new Set();
+      const renderUnitNode = (u) => {
+        if (rendered.has(u.key)) return '';
+        rendered.add(u.key);
+
+        const cardHtml = u.isCouple
+          ? `<div class="couple-box" data-pair="${u.members[0].id},${u.members[1].id}">
+               ${renderMemberCard(u.members[0])}
+               <div class="heart-badge" title="Vợ/Chồng">❤</div>
+               ${renderMemberCard(u.members[1])}
+             </div>`
+          : `<div data-single="${u.members[0].id}">${renderMemberCard(u.members[0])}</div>`;
+
+        const childrenHtml = u.children.length
+          ? `<div class="ft-children-row" data-children-of="${u.key}">
+               ${u.children.map(renderUnitNode).join('')}
+             </div>`
+          : '';
+
+        const meta = GEN_LABELS[u.gen] || { title: `Đời ${u.gen}` };
+        return `
+          <div class="ft-branch" data-unit-branch="${u.key}">
+            <div class="ft-unit-anchor" data-unit-key="${u.key}">
+              <span class="ft-gen-pill">${meta.title}</span>
+              ${cardHtml}
+            </div>
+            ${childrenHtml}
+          </div>`;
+      };
+
+      const maxGen = Math.max(...appState.treeMembers.map(m => Number(m.gen || 1)));
+      const quickAddBar = `
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+          ${Array.from({ length: Math.min(6, Math.max(1, maxGen + 1)) }, (_, i) => i + 1).map(g => {
+            const label = GEN_LABELS[g]?.title || `Đời ${g}`;
+            return `<button type="button" onclick="openAddMemberInGen(${g})" class="px-3 py-1.5 rounded-xl bg-white hover:bg-leaf-50 border border-emerald-200 text-leaf-700 text-xs font-bold shadow-sm">+ Thêm ${label}</button>`;
+          }).join('')}
+        </div>`;
+
+      root.innerHTML = `${quickAddBar}<div class="ft-root-forest">${roots.map(renderUnitNode).join('')}</div>`;
+      requestAnimationFrame(() => {
+        drawTreeConnectors();
+      });
     }
 
-    // Vẽ mũi tên dọc màu đỏ (↓) từ trái tim cặp vợ chồng xuống thanh ngang nhánh cây chia đều ra các con
+    function centerSiblingGroupsUnderParents() {
+      // Đã thay thế bằng bố cục cây phân cấp tự động căn giữa (CSS Flex Tree)
+    }
+
     function drawTreeConnectors() {
       const stage = document.getElementById('tree-stage');
       const svg = document.getElementById('tree-svg-layer');
@@ -1970,63 +2541,76 @@
         };
       };
 
-      // Nhóm các con theo parentId (gộp chung cả 2 vợ chồng nếu cùng 1 cặp)
-      const parentGroups = new Map();
-      appState.treeMembers.forEach(child => {
-        if (!child.parentId) return;
-        const p = getMemberById(child.parentId);
-        if (!p) return;
-        const sp = p.spouseId ? getMemberById(p.spouseId) : null;
-        const key = sp ? [p.id, sp.id].sort().join('|') : p.id;
-        if (!parentGroups.has(key)) {
-          parentGroups.set(key, { parentIds: sp ? [p.id, sp.id] : [p.id], children: [] });
-        }
-        parentGroups.get(key).children.push(child);
-      });
+      const BRANCH_COLORS = [
+        '#059669', '#2563eb', '#d97706', '#9333ea',
+        '#e11d48', '#0d9488', '#4f46e5', '#ea580c'
+      ];
 
-      let paths = `
-        <defs></defs>`;
+      let paths = '';
+      let colorIdx = 0;
 
-      parentGroups.forEach(group => {
-        const childEls = group.children.map(c => document.getElementById(`node-${c.id}`)).filter(Boolean);
-        if (!childEls.length) return;
+      stage.querySelectorAll('.ft-branch').forEach(branchEl => {
+        const unitKey = branchEl.dataset.unitBranch;
+        const anchorEl = branchEl.querySelector(`:scope > .ft-unit-anchor`);
+        const childrenRowEl = branchEl.querySelector(`:scope > .ft-children-row`);
+        if (!anchorEl || !childrenRowEl) return;
 
-        // Xác định điểm xuất phát (ưu tiên badge trái tim ❤ của cặp vợ chồng)
-        let originX, originY;
-        const coupleEl = document.querySelector(`[data-pair="${group.parentIds.join(',')}"]`) || document.querySelector(`[data-pair="${[...group.parentIds].reverse().join(',')}"]`);
-        if (coupleEl) {
-          const heartEl = coupleEl.querySelector('.heart-badge');
-          const cr = relPos(coupleEl);
-          originX = heartEl ? relPos(heartEl).cx : cr.cx;
-          originY = cr.bottom;
-        } else {
-          const pEl = document.getElementById(`node-${group.parentIds[0]}`);
-          if (!pEl) return;
-          const pr = relPos(pEl);
-          originX = pr.cx;
-          originY = pr.bottom;
-        }
+        const childBranches = Array.from(childrenRowEl.querySelectorAll(':scope > .ft-branch > .ft-unit-anchor'));
+        if (!childBranches.length) return;
 
-        const cRects = childEls.map(relPos);
-        const minChildTop = Math.min(...cRects.map(r => r.top));
+        const heartEl = anchorEl.querySelector('.heart-badge');
+        const boxEl = anchorEl.querySelector('.couple-box') || anchorEl.querySelector('[data-single]') || anchorEl;
+        const br = relPos(boxEl);
+        const originX = heartEl ? relPos(heartEl).cx : br.cx;
+        const originY = br.bottom;
+
+        // Lấy danh sách ID các thành viên trong đơn vị Cha/Mẹ hiện tại
+        const parentMemberIds = new Set((unitKey || '').split('|').filter(Boolean));
+
+        const cTargets = childBranches.map(ca => {
+          const targetBox = ca.querySelector('.couple-box') || ca.querySelector('[data-single]') || ca;
+          const cardEls = Array.from(ca.querySelectorAll('.tree-node-card'));
+          // Tìm đúng thẻ của người con đẻ (có parentId thuộc cặp Cha/Mẹ hiện tại)
+          let bloodCard = null;
+          for (const card of cardEls) {
+            const mId = (card.id || '').replace(/^node-/, '');
+            const m = getMemberById(mId);
+            if (m && m.parentId && parentMemberIds.has(m.parentId)) {
+              bloodCard = card;
+              break;
+            }
+          }
+          const cardRect = relPos(bloodCard || targetBox);
+          const boxRect = relPos(targetBox);
+          return {
+            cx: cardRect.cx,
+            top: bloodCard ? cardRect.top : boxRect.top
+          };
+        });
+
+        const minChildTop = Math.min(...cTargets.map(r => r.top));
         if (minChildTop <= originY + 8) return;
-        const busY = originY + (minChildTop - originY) * 0.52;
 
-        // Đường dọc đỏ từ cặp vợ chồng xuống thanh ngang + đầu mũi tên chỉ thẳng xuống (↓)
-        const arrowTipY = busY - 1;
-        const arrowBaseY = Math.max(originY + 6, arrowTipY - 10);
-        paths += `<line x1="${originX}" y1="${originY + 2}" x2="${originX}" y2="${arrowBaseY}" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>`;
-        paths += `<polygon points="${originX - 5.5},${arrowBaseY} ${originX + 5.5},${arrowBaseY} ${originX},${arrowTipY}" fill="#e11d48"/>`;
+        const busY = originY + (minChildTop - originY) * 0.45;
+        const color = BRANCH_COLORS[colorIdx % BRANCH_COLORS.length];
+        colorIdx++;
 
-        // Thanh ngang nhánh cây nối đều các con
-        const xs = [originX, ...cRects.map(r => r.cx)];
+        // Đường trục dọc từ Cha/Mẹ xuống thanh ngang
+        paths += `<line x1="${originX}" y1="${originY}" x2="${originX}" y2="${busY}" stroke="${color}" stroke-width="2.6" stroke-linecap="round"/>`;
+
+        // Thanh ngang nối tất cả các con (nếu có >= 2 con hoặc lệch tâm)
+        const xs = [originX, ...cTargets.map(r => r.cx)];
         const minX = Math.min(...xs);
         const maxX = Math.max(...xs);
-        paths += `<line x1="${minX}" y1="${busY}" x2="${maxX}" y2="${busY}" stroke="#44403c" stroke-width="2.2" stroke-linecap="round"/>`;
+        if (maxX - minX > 1) {
+          paths += `<line x1="${minX}" y1="${busY}" x2="${maxX}" y2="${busY}" stroke="${color}" stroke-width="2.4" stroke-linecap="round"/>`;
+        }
 
-        // Đường dọc từ thanh ngang đi xuống đỉnh từng thẻ con
-        cRects.forEach(cr => {
-          paths += `<line x1="${cr.cx}" y1="${busY}" x2="${cr.cx}" y2="${cr.top - 2}" stroke="#44403c" stroke-width="2.2" stroke-linecap="round"/>`;
+        // Đường dọc từ thanh ngang thả thẳng xuống đúng thẻ Con đẻ kèm mũi tên
+        cTargets.forEach(cr => {
+          paths += `<circle cx="${cr.cx}" cy="${busY}" r="3" fill="${color}"/>`;
+          paths += `<line x1="${cr.cx}" y1="${busY}" x2="${cr.cx}" y2="${cr.top - 5}" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>`;
+          paths += `<polygon points="${cr.cx - 4.5},${cr.top - 7} ${cr.cx + 4.5},${cr.top - 7} ${cr.cx},${cr.top - 1}" fill="${color}"/>`;
         });
       });
 
@@ -2051,6 +2635,7 @@
       applyTreeTransform();
 
       requestAnimationFrame(() => {
+        alignGenBadgesOutsideLeft();
         drawTreeConnectors();
         const stageRect = stage.getBoundingClientRect();
         const nodes = Array.from(stage.querySelectorAll('.tree-node-card'));
@@ -2066,7 +2651,7 @@
           });
           const treeCenterStageX = (minLeft + maxRight) / 2;
           const wrapperCenterX = wrapper.clientWidth / 2;
-          const layerPaddingLeft = 32; // p-8 trên #tree-panzoom-layer
+          const layerPaddingLeft = 32;
           treeX = wrapperCenterX - (layerPaddingLeft + treeCenterStageX) * treeScale;
         } else {
           treeX = Math.max(12, (wrapper.clientWidth - stage.scrollWidth * treeScale) / 2);
@@ -2076,13 +2661,9 @@
       });
     }
 
-    // Kéo chuột, vuốt tay & chụm 2 ngón (pinch-to-zoom) mượt mà
     const treeWrapper = document.getElementById('tree-wrapper');
     const activePointers = new Map();
-    let pinchStartDist = 0;
-    let pinchStartScale = 1;
-    let pinchMidStageX = 0;
-    let pinchMidStageY = 0;
+    let pinchStartDist = 0, pinchStartScale = 1, pinchMidStageX = 0, pinchMidStageY = 0;
 
     function getPointerDistance(p1, p2) {
       return Math.hypot(p2.clientX - p1.clientX, p2.clientY - p1.clientY);
@@ -2140,16 +2721,9 @@
     treeWrapper.addEventListener('pointerup', releasePointer);
     treeWrapper.addEventListener('pointercancel', releasePointer);
 
-    // ==================== CĂN CHỈNH ẢNH ĐẠI DIỆN & QUẢN LÝ MODAL THÀNH VIÊN ====================
-    let cropCallback = null;
-    let cropImgObj = null;
-    let cropScale = 1;
-    let cropBaseScale = 1;
-    let cropX = 0;
-    let cropY = 0;
-    let isCropDragging = false;
-    let cropStartX = 0;
-    let cropStartY = 0;
+    // ==================== CĂN CHỈNH AVATAR & MODAL THÀNH VIÊN ====================
+    let cropCallback = null, cropImgObj = null, cropScale = 1, cropBaseScale = 1, cropX = 0, cropY = 0;
+    let isCropDragging = false, cropStartX = 0, cropStartY = 0;
     const CROP_VIEW_SIZE = 256;
 
     function populateRelationSelects(currentId, selectedSpouseId, selectedParentId) {
@@ -2164,6 +2738,8 @@
       if (!requireLogin('thêm người vào cây gia phả')) return;
       appState.selectedMemberId = null;
       appState.pendingAvatarDataUrl = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80';
+      document.getElementById('member-view-panel').classList.add('hidden');
+      document.getElementById('member-edit-form').classList.remove('hidden');
       document.getElementById('mm-modal-title').textContent = `Thêm người mới vào Đời ${gen}`;
       document.getElementById('mm-avatar-preview').src = appState.pendingAvatarDataUrl;
       document.getElementById('mm-role-badge').textContent = 'Thành viên mới';
@@ -2172,6 +2748,7 @@
       document.getElementById('mm-gen').value = String(gen);
       document.getElementById('mm-years').value = '2026';
       document.getElementById('mm-bio').value = '';
+      document.getElementById('mm-email').value = '';
       document.getElementById('mm-delete-btn').classList.add('hidden');
       document.getElementById('mm-quick-rel-box').classList.add('hidden');
       populateRelationSelects(null, null, null);
@@ -2179,11 +2756,45 @@
     }
 
     function openMemberModal(id) {
-      if (!requireLogin('sửa thông tin thành viên gia phả')) return;
       const m = getMemberById(id);
       if (!m) return;
       appState.selectedMemberId = id;
       appState.pendingAvatarDataUrl = null;
+
+      document.getElementById('mm-modal-title').textContent = 'Thông Tin Thành Viên';
+      document.getElementById('member-view-panel').classList.remove('hidden');
+      document.getElementById('member-edit-form').classList.add('hidden');
+      document.getElementById('mm-quick-rel-box').classList.add('hidden');
+
+      document.getElementById('mv-avatar').src = m.avatar;
+      document.getElementById('mv-role-badge').textContent = `${m.role} • Đời ${m.gen}`;
+      document.getElementById('mv-name').textContent = m.name;
+      document.getElementById('mv-years').textContent = m.years || 'Chưa cập nhật';
+      document.getElementById('mv-phone').textContent = m.bio || 'Chưa cập nhật';
+      document.getElementById('mv-email').textContent = m.email || 'Chưa cập nhật';
+
+      const editBtn = document.getElementById('mv-edit-btn');
+      const loginHint = document.getElementById('mv-login-hint');
+      if (appState.currentUser) {
+        editBtn.classList.remove('hidden');
+        loginHint.classList.add('hidden');
+      } else {
+        editBtn.classList.add('hidden');
+        loginHint.classList.remove('hidden');
+      }
+
+      document.getElementById('member-modal').classList.remove('hidden');
+    }
+
+    function switchMemberModalToEdit() {
+      if (!requireLogin('sửa thông tin thành viên gia phả')) return;
+      const m = getMemberById(appState.selectedMemberId);
+      if (!m) return;
+
+      document.getElementById('member-view-panel').classList.add('hidden');
+      document.getElementById('member-edit-form').classList.remove('hidden');
+      document.getElementById('mm-quick-rel-box').classList.remove('hidden');
+
       document.getElementById('mm-modal-title').textContent = 'Chỉnh Sửa Thành Viên';
       document.getElementById('mm-avatar-preview').src = m.avatar;
       document.getElementById('mm-role-badge').textContent = `${m.role} • Đời ${m.gen}`;
@@ -2192,10 +2803,9 @@
       document.getElementById('mm-gen').value = String(m.gen);
       document.getElementById('mm-years').value = m.years;
       document.getElementById('mm-bio').value = m.bio || '';
+      document.getElementById('mm-email').value = m.email || '';
       document.getElementById('mm-delete-btn').classList.remove('hidden');
-      document.getElementById('mm-quick-rel-box').classList.remove('hidden');
       populateRelationSelects(m.id, m.spouseId, m.parentId);
-      document.getElementById('member-modal').classList.remove('hidden');
     }
 
     function closeMemberModal() { document.getElementById('member-modal').classList.add('hidden'); }
@@ -2216,9 +2826,7 @@
 
     function openAvatarCropModal(dataUrl, onApply) {
       cropCallback = onApply;
-      cropScale = 1;
-      cropX = 0;
-      cropY = 0;
+      cropScale = 1; cropX = 0; cropY = 0;
       document.getElementById('crop-zoom-slider').value = '1';
       document.getElementById('crop-zoom-label').textContent = '100%';
 
@@ -2293,7 +2901,6 @@
     }
 
     function syncSpouseLink(memberId, newSpouseId) {
-      // Xóa liên kết cũ
       appState.treeMembers.forEach(x => {
         if (x.spouseId === memberId && x.id !== newSpouseId) x.spouseId = null;
       });
@@ -2310,13 +2917,14 @@
       const gen = Number(document.getElementById('mm-gen').value);
       const years = document.getElementById('mm-years').value.trim();
       const bio = document.getElementById('mm-bio').value.trim();
+      const email = document.getElementById('mm-email').value.trim();
       const spouseId = document.getElementById('mm-spouse').value || null;
       const parentId = document.getElementById('mm-parent').value || null;
 
       if (appState.selectedMemberId) {
         const m = getMemberById(appState.selectedMemberId);
         if (!m) return;
-        m.name = name; m.role = role; m.gen = gen; m.years = years; m.bio = bio;
+        m.name = name; m.role = role; m.gen = gen; m.years = years; m.bio = bio; m.email = email;
         m.spouseId = spouseId; m.parentId = parentId;
         if (appState.pendingAvatarDataUrl) m.avatar = appState.pendingAvatarDataUrl;
         m.auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
@@ -2325,7 +2933,7 @@
       } else {
         const newId = 'm' + Date.now();
         appState.treeMembers.push({
-          id: newId, gen, name, role, years, bio, spouseId, parentId,
+          id: newId, gen, name, role, years, bio, email, spouseId, parentId,
           auditNote: `Thêm bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`,
           avatar: appState.pendingAvatarDataUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80'
         });
@@ -2346,17 +2954,17 @@
       let newMember = null;
       const audit = `Thêm bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
       if (type === 'spouse') {
-        newMember = { id: newId, gen: m.gen, name: 'Vợ/Chồng mới', role: 'Vợ/Chồng', years: '2000', bio: '', spouseId: m.id, parentId: null, auditNote: audit, avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80' };
+        newMember = { id: newId, gen: m.gen, name: 'Vợ/Chồng mới', role: 'Vợ/Chồng', years: '2000', bio: '', email: '', spouseId: m.id, parentId: null, auditNote: audit, avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80' };
         appState.treeMembers.push(newMember);
         m.spouseId = newId;
         showToast('Đã thêm Vợ/Chồng (❤)!');
       } else if (type === 'child') {
         const nextGen = Math.min(6, Number(m.gen) + 1);
-        newMember = { id: newId, gen: nextGen, name: 'Người con mới', role: 'Con', years: '2026', bio: '', spouseId: null, parentId: m.id, auditNote: audit, avatar: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=200&q=80' };
+        newMember = { id: newId, gen: nextGen, name: 'Người con mới', role: 'Con', years: '2026', bio: '', email: '', spouseId: null, parentId: m.id, auditNote: audit, avatar: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=200&q=80' };
         appState.treeMembers.push(newMember);
         showToast(`Đã thêm Con (↓) vào Đời ${nextGen}!`);
       } else {
-        newMember = { id: newId, gen: m.gen, name: 'Anh/Chị/Em mới', role: 'Anh/Chị/Em', years: m.years, bio: '', spouseId: null, parentId: m.parentId || null, auditNote: audit, avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80' };
+        newMember = { id: newId, gen: m.gen, name: 'Anh/Chị/Em mới', role: 'Anh/Chị/Em', years: m.years, bio: '', email: '', spouseId: null, parentId: m.parentId || null, auditNote: audit, avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80' };
         appState.treeMembers.push(newMember);
         showToast('Đã thêm Anh/Chị/Em mới!');
       }
@@ -2369,31 +2977,6 @@
       if (!requireLogin('xóa thành viên gia phả')) return;
       const m = getMemberById(appState.selectedMemberId);
       if (!m) return;
-      const newId = 'm' + Date.now();
-      let newMember = null;
-      if (type === 'spouse') {
-        newMember = { id: newId, gen: m.gen, name: 'Vợ/Chồng mới', role: 'Vợ/Chồng', years: '2000', bio: 'Bấm vào để sửa tên và ảnh.', spouseId: m.id, parentId: null, avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80' };
-        appState.treeMembers.push(newMember);
-        m.spouseId = newId;
-        showToast('Đã thêm Vợ/Chồng (❤)!');
-      } else if (type === 'child') {
-        const nextGen = Math.min(6, Number(m.gen) + 1);
-        newMember = { id: newId, gen: nextGen, name: 'Người con mới', role: 'Con', years: '2026', bio: 'Bấm vào để sửa tên và ảnh.', spouseId: null, parentId: m.id, avatar: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=200&q=80' };
-        appState.treeMembers.push(newMember);
-        showToast(`Đã thêm Con (↓) vào Đời ${nextGen}!`);
-      } else {
-        newMember = { id: newId, gen: m.gen, name: 'Anh/Chị/Em mới', role: 'Anh/Chị/Em', years: m.years, bio: 'Bấm vào để sửa tên và ảnh.', spouseId: null, parentId: m.parentId || null, avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80' };
-        appState.treeMembers.push(newMember);
-        showToast('Đã thêm Anh/Chị/Em mới!');
-      }
-      saveTreeMembers();
-      closeMemberModal();
-      renderFamilyTree();
-    }
-
-    function openDeleteMemberConfirm() {
-      const m = getMemberById(appState.selectedMemberId);
-      if (!m) return;
       openConfirmModal('Xóa thành viên', `Bạn có chắc chắn muốn xóa "${m.name}" khỏi cây gia phả không?`, () => {
         appState.treeMembers = appState.treeMembers.filter(x => x.id !== m.id);
         appState.treeMembers.forEach(x => {
@@ -2403,17 +2986,57 @@
         saveTreeMembers();
         closeMemberModal();
         renderFamilyTree();
-        showToast(`Đã xóa "${m.name}" khỏi gia phả.`);
+        showToast('Đã xóa thành viên khỏi cây gia phả.');
       });
     }
 
-    // ==================== MODAL TẢI ẢNH GỐC ====================
-    let pendingUploadFiles = [];
+    let pendingUploadFiles = [], pendingRawFiles = [];
+    async function reprocessUploadFiles() {
+      if (!pendingRawFiles.length) return;
+      const listEl = document.getElementById('upload-preview-list');
+      const total = pendingRawFiles.length;
+      const totalBytes = pendingRawFiles.reduce((s, f) => s + (f.size || 0), 0);
+      // Giải phóng preview URL cũ để tiết kiệm RAM điện thoại
+      pendingUploadFiles.forEach(item => {
+        if (item.previewUrl && item.previewUrl.startsWith('blob:')) URL.revokeObjectURL(item.previewUrl);
+      });
+      pendingUploadFiles = [];
+
+      // Chế độ chống tràn RAM: nếu chọn > 12 ảnh, chỉ hiện tóm tắt + tối đa 6 ảnh xem trước
+      const previewLimit = total > 12 ? 6 : total;
+      const summaryHtml = `
+        <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-2xl px-3.5 py-2.5 text-sm">
+          <span class="font-bold text-emerald-900">Đã chọn ${total} ảnh</span>
+          <span class="font-semibold text-emerald-700">Tổng gốc: ${formatBytes(totalBytes)}</span>
+        </div>
+        ${total > 12 ? `<p class="text-xs text-stone-500 font-medium px-1">Chế độ tối ưu bộ nhớ đang bật: ảnh sẽ được nén &amp; tải cuốn chiếu 4 ảnh/lần ngay khi bạn bấm Lưu để không bị tràn RAM.</p>` : ''}
+      `;
+      const itemsHtml = pendingRawFiles.slice(0, previewLimit).map(file => {
+        const previewUrl = URL.createObjectURL(file);
+        pendingUploadFiles.push({ previewUrl });
+        return `
+          <div class="flex items-center gap-3 bg-white p-2 rounded-2xl border border-stone-200">
+            <img src="${previewUrl}" class="w-12 h-12 rounded-xl object-cover shrink-0">
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-bold text-ink truncate">${file.name}</p>
+              <p class="text-xs text-stone-500 font-semibold">${formatBytes(file.size)}</p>
+            </div>
+          </div>`;
+      }).join('');
+      listEl.innerHTML = summaryHtml + itemsHtml;
+    }
+
     function openUploadModal(defaultDest) {
       if (!requireLogin('tải ảnh gốc lên')) return;
+      pendingUploadFiles.forEach(item => {
+        if (item.previewUrl && item.previewUrl.startsWith('blob:')) URL.revokeObjectURL(item.previewUrl);
+      });
       pendingUploadFiles = [];
+      pendingRawFiles = [];
       document.getElementById('upload-files-input').value = '';
       document.getElementById('upload-preview-list').innerHTML = '';
+      const pBox = document.getElementById('upload-progress-box');
+      if (pBox) pBox.classList.add('hidden');
       document.getElementById('upload-title').value = '';
       document.getElementById('upload-year').value = new Date().getFullYear();
       document.getElementById('upload-date').value = new Date().toISOString().split('T')[0];
@@ -2458,86 +3081,127 @@
       msSel.innerHTML = baby.milestones.map(m => `<option value="${m.id}">${m.title} (${m.age})</option>`).join('');
     }
     function previewSelectedFiles(input) {
-      pendingUploadFiles = [];
-      const listEl = document.getElementById('upload-preview-list');
-      listEl.innerHTML = '';
-      Array.from(input.files).forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const dataUrl = ev.target.result;
-          const img = new Image();
-          img.onload = () => {
-            const meta = {
-              url: dataUrl,
-              res: `${img.naturalWidth} x ${img.naturalHeight} px`,
-              size: `${formatBytes(file.size)} (Ảnh gốc)`,
-              name: file.name
-            };
-            pendingUploadFiles.push(meta);
-            listEl.innerHTML += `
-              <div class="flex items-center gap-3 bg-white p-2 rounded-2xl border border-stone-200">
-                <img src="${dataUrl}" class="w-12 h-12 rounded-xl object-cover shrink-0">
-                <div class="min-w-0 flex-1">
-                  <p class="text-sm font-bold text-ink truncate">${file.name}</p>
-                  <p class="text-xs text-leaf-700 font-semibold">${meta.res} • ${meta.size}</p>
-                </div>
-              </div>`;
-          };
-          img.src = dataUrl;
-        };
-        reader.readAsDataURL(file);
-      });
+      pendingRawFiles = Array.from(input.files || []);
+      reprocessUploadFiles();
     }
-    function handleUploadSubmit(e) {
+    async function handleUploadSubmit(e) {
       e.preventDefault();
-      if (!pendingUploadFiles.length) {
+      if (!pendingRawFiles.length) {
         showToast('Vui lòng chọn ít nhất 1 ảnh gốc để tải lên!');
         return;
       }
-      const dest = document.querySelector('input[name="uploadDest"]:checked')?.value || 'timeline';
-      if (dest === 'baby') {
-        const babyId = document.getElementById('upload-baby-select').value;
-        const msId = document.getElementById('upload-milestone-select').value;
-        const baby = appState.babies.find(b => b.id === babyId);
-        const ms = baby?.milestones.find(m => m.id === msId);
-        if (!ms) { showToast('Không tìm thấy cột mốc của bé.'); return; }
-        ms.photos.unshift(...pendingUploadFiles);
-        ms.auditNote = `Thêm ảnh bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
-        saveBabies();
-        closeUploadModal();
-        appState.selectedBabyId = babyId;
-        switchTab('babies');
-        showToast(`Đã lưu ${pendingUploadFiles.length} ảnh gốc vào album ${baby.nickname}!`);
-      } else {
-        const mode = document.querySelector('input[name="timelineMode"]:checked')?.value || 'new';
-        if (mode === 'existing') {
-          const postId = document.getElementById('upload-existing-post-select').value;
-          const post = appState.posts.find(p => p.id === postId);
-          if (!post) { showToast('Không tìm thấy sự kiện đã chọn.'); return; }
-          post.photos.unshift(...pendingUploadFiles);
-          post.auditNote = `Thêm ảnh bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
-          savePosts();
+      const btn = document.getElementById('upload-submit-btn');
+      const pBox = document.getElementById('upload-progress-box');
+      const pText = document.getElementById('upload-progress-text');
+      const pPercent = document.getElementById('upload-progress-percent');
+      const pBar = document.getElementById('upload-progress-bar');
+
+      const format = document.getElementById('upload-opt-format')?.value || 'image/webp';
+      const quality = parseFloat(document.getElementById('upload-opt-quality')?.value || '0.85');
+      const filesToUpload = [...pendingRawFiles];
+      const total = filesToUpload.length;
+
+      if (pBox) pBox.classList.remove('hidden');
+      if (btn) { btn.disabled = true; btn.textContent = `Đang xử lý 0/${total} ảnh...`; }
+      const updateProgress = (done, msg) => {
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        if (pBar) pBar.style.width = `${pct}%`;
+        if (pPercent) pPercent.textContent = `${pct}%`;
+        if (pText) pText.textContent = msg || `Đã xong ${done} / ${total} ảnh`;
+        if (btn) btn.textContent = `Đang tải ${done}/${total} ảnh (${pct}%)...`;
+      };
+      updateProgress(0, `Đang nén & tải 0 / ${total} ảnh lên R2...`);
+
+      try {
+        // Streaming queue: Nén -> Upload R2 -> Giải phóng RAM ngay lập tức (4 luồng song song)
+        const uploadedPhotos = await compressAndUploadFilesParallel(filesToUpload, {
+          format,
+          quality,
+          maxEdge: 1600,
+          concurrency: 4,
+          onProgress: (done, all) => updateProgress(done, `Đang nén & tải ${done} / ${all} ảnh lên R2...`)
+        });
+
+        // Giải phóng preview URL sau khi upload xong
+        pendingUploadFiles.forEach(item => {
+          if (item.previewUrl && item.previewUrl.startsWith('blob:')) URL.revokeObjectURL(item.previewUrl);
+        });
+        pendingUploadFiles = [];
+        pendingRawFiles = [];
+
+        if (pText) pText.textContent = 'Đang lưu thông tin vào cơ sở dữ liệu...';
+        if (btn) btn.textContent = 'Đang đồng bộ thông tin...';
+
+        const dest = document.querySelector('input[name="uploadDest"]:checked')?.value || 'timeline';
+        if (dest === 'baby') {
+          const babyId = document.getElementById('upload-baby-select').value;
+          const msId = document.getElementById('upload-milestone-select').value;
+          const baby = appState.babies.find(b => b.id === babyId);
+          const ms = baby?.milestones.find(m => m.id === msId);
+          if (!ms) { showToast('Không tìm thấy cột mốc của bé.'); return; }
+          const auditNote = `Thêm ảnh bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
+          let savedPhotos = uploadedPhotos;
+          let usedFallback = false;
+          try {
+            savedPhotos = await addMediaPhotosToD1('milestone', ms.id, uploadedPhotos, auditNote);
+          } catch (err) {
+            usedFallback = true;
+          }
+          ms.photos.unshift(...savedPhotos);
+          ms.auditNote = auditNote;
+          await saveBabies(!usedFallback);
           closeUploadModal();
-          switchTab('timeline');
-          showToast(`Đã thêm ${pendingUploadFiles.length} ảnh gốc vào sự kiện!`);
+          switchTab('babies');
+          openBabyDetail(baby.id);
+          showToast(`Đã tải lên ${savedPhotos.length} ảnh cho ${baby.nickname}!`);
         } else {
-          const title = document.getElementById('upload-title').value.trim() || 'Khoảnh khắc gia đình mới';
-          const date = document.getElementById('upload-date').value || new Date().toISOString().split('T')[0];
-          const year = String(document.getElementById('upload-year').value || date.slice(0, 4));
-          const location = document.getElementById('upload-location').value.trim();
-          const caption = document.getElementById('upload-caption').value.trim();
-          appState.posts.unshift({
-            id: 'p' + Date.now(), year, title, date, location, caption,
-            auditNote: `Thêm bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`,
-            photos: [...pendingUploadFiles],
-            comments: []
-          });
-          savePosts();
-          closeUploadModal();
-          appState.selectedYear = 'all';
-          switchTab('timeline');
-          showToast(`Đã đăng sự kiện "${title}" thành công!`);
+          const mode = document.querySelector('input[name="timelineMode"]:checked')?.value || 'new';
+          if (mode === 'existing') {
+            const postId = document.getElementById('upload-existing-post-select').value;
+            const post = appState.posts.find(p => p.id === postId);
+            if (!post) { showToast('Không tìm thấy sự kiện đã chọn.'); return; }
+            const auditNote = `Thêm ảnh bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
+            let savedPhotos = uploadedPhotos;
+            let usedFallback = false;
+            try {
+              savedPhotos = await addMediaPhotosToD1('post', post.id, uploadedPhotos, auditNote);
+            } catch (err) {
+              usedFallback = true;
+            }
+            post.photos.unshift(...savedPhotos);
+            post.auditNote = auditNote;
+            await savePosts(!usedFallback);
+            closeUploadModal();
+            switchTab('timeline');
+            showToast(`Đã thêm ${savedPhotos.length} ảnh vào sự kiện "${post.title}"!`);
+          } else {
+            const title = document.getElementById('upload-title').value.trim() || 'Kỷ niệm gia đình';
+            const year = String(document.getElementById('upload-year').value || new Date().getFullYear());
+            const date = document.getElementById('upload-date').value || new Date().toISOString().split('T')[0];
+            const location = document.getElementById('upload-location').value.trim();
+            const caption = document.getElementById('upload-caption').value.trim();
+            const newPost = {
+              id: 'p' + Date.now(),
+              year, title, date, location, caption,
+              photos: [...uploadedPhotos],
+              comments: [],
+              auditNote: `Thêm bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`
+            };
+            appState.posts.unshift(newPost);
+            const ok = await savePosts();
+            if (ok) {
+              closeUploadModal();
+              appState.selectedYear = 'all';
+              switchTab('timeline');
+              showToast(`Đã tạo sự kiện "${title}" với ${uploadedPhotos.length} ảnh!`);
+            }
+          }
         }
+      } catch (err) {
+        showToast(`Lỗi tải ảnh: ${err.message || 'Vui lòng thử lại'}`);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Lưu ảnh gốc lên ngay'; }
+        if (pBox) pBox.classList.add('hidden');
       }
     }
 
@@ -2552,15 +3216,14 @@
       renderLightbox();
       document.getElementById('lightbox-modal').classList.remove('hidden');
     }
-    function closeLightbox() {
-      document.getElementById('lightbox-modal').classList.add('hidden');
-    }
+    function closeLightbox() { document.getElementById('lightbox-modal').classList.add('hidden'); }
     function renderLightbox() {
       const ph = lbPhotos[lbIndex];
       if (!ph) return;
       document.getElementById('lb-image').src = ph.url;
       document.getElementById('lb-title').textContent = lbTitle;
-      document.getElementById('lb-meta').textContent = `${ph.res || 'Ảnh gốc'} • ${ph.size || ''}`;
+      const metaEl = document.getElementById('lb-meta');
+      if (metaEl) metaEl.textContent = '';
       document.getElementById('lb-counter').textContent = `Ảnh ${lbIndex + 1} / ${lbPhotos.length}`;
       document.getElementById('lb-prev-btn').classList.toggle('hidden', lbPhotos.length <= 1);
       document.getElementById('lb-next-btn').classList.toggle('hidden', lbPhotos.length <= 1);
@@ -2576,6 +3239,42 @@
       lbIndex = (lbIndex + 1) % lbPhotos.length;
       renderLightbox();
     }
+
+    // Hỗ trợ vuốt trái / phải trên điện thoại để chuyển ảnh trong cùng album/sự kiện
+    (function initLightboxSwipe() {
+      const lbModal = document.getElementById('lightbox-modal');
+      if (!lbModal) return;
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let isTracking = false;
+
+      lbModal.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1 || lbPhotos.length <= 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        isTracking = true;
+      }, { passive: true });
+
+      lbModal.addEventListener('touchend', (e) => {
+        if (!isTracking || e.changedTouches.length !== 1) return;
+        isTracking = false;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        // Chỉ chuyển ảnh khi vuốt ngang rõ rệt (> 45px) và không phải vuốt dọc
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx < 0) nextLightboxImage();
+          else prevLightboxImage();
+        }
+      }, { passive: true });
+
+      // Hỗ trợ phím mũi tên trái/phải & Esc trên máy tính
+      document.addEventListener('keydown', (e) => {
+        if (lbModal.classList.contains('hidden')) return;
+        if (e.key === 'ArrowLeft') prevLightboxImage();
+        else if (e.key === 'ArrowRight') nextLightboxImage();
+        else if (e.key === 'Escape') closeLightbox();
+      });
+    })();
     function downloadCurrentOriginal() {
       const ph = lbPhotos[lbIndex];
       if (!ph) return;
@@ -2586,42 +3285,60 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      showToast('Đang tải ảnh gốc về máy...');
+      showToast('Đang tải ảnh về máy...');
     }
+
     function deleteCurrentLightboxPhoto() {
       if (!lbContext) return;
       if (!requireLogin('xóa ảnh')) return;
-      openConfirmModal('Xóa ảnh này', 'Bạn có chắc chắn muốn xóa bức ảnh này?', () => {
+      const targetPhoto = lbPhotos[lbIndex];
+      openConfirmModal('Xóa ảnh này', 'Bạn có chắc chắn muốn xóa bức ảnh này không?', async () => {
+        const auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`;
         if (lbContext.type === 'post') {
+          const ok = await deleteMediaPhotosFromD1('post', lbContext.postId, targetPhoto, auditNote);
+          if (!ok) return;
           const post = appState.posts.find(p => p.id === lbContext.postId);
-          if (post) { post.photos.splice(lbIndex, 1); post.auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`; savePosts(); renderTimeline(); }
+          if (post) {
+            post.photos.splice(lbIndex, 1);
+            post.auditNote = auditNote;
+            savePosts(true);
+            renderTimeline();
+          }
         } else if (lbContext.type === 'milestone') {
+          const ok = await deleteMediaPhotosFromD1('milestone', lbContext.msId, targetPhoto, auditNote);
+          if (!ok) return;
           const baby = appState.babies.find(b => b.id === lbContext.babyId);
           const ms = baby?.milestones.find(m => m.id === lbContext.msId);
-          if (ms) { ms.photos.splice(lbIndex, 1); ms.auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`; saveBabies(); renderBabies(); }
+          if (ms) {
+            ms.photos.splice(lbIndex, 1);
+            ms.auditNote = auditNote;
+            saveBabies(true);
+            renderBabies();
+          }
         } else if (lbContext.type === 'album') {
+          const ok = await deleteMediaPhotosFromD1('album', lbContext.albumId, targetPhoto, auditNote);
+          if (!ok) return;
           const al = appState.albums.find(a => a.id === lbContext.albumId);
-          if (al) { al.photos.splice(lbIndex, 1); al.auditNote = `Sửa bởi ${getCurrentActorName()} • ${getNowTimeLabel()}`; saveAlbums(); renderAlbums(); }
+          if (al) {
+            al.photos.splice(lbIndex, 1);
+            al.auditNote = auditNote;
+            saveAlbums(true);
+            renderAlbums();
+          }
         }
         lbPhotos.splice(lbIndex, 1);
-        if (!lbPhotos.length) {
-          closeLightbox();
-        } else {
-          lbIndex = Math.min(lbIndex, lbPhotos.length - 1);
-          renderLightbox();
-        }
+        if (!lbPhotos.length) { closeLightbox(); }
+        else { lbIndex = Math.min(lbIndex, lbPhotos.length - 1); renderLightbox(); }
         showToast('Đã xóa ảnh.');
       });
     }
 
-    // Khởi tạo ứng dụng
     document.addEventListener('DOMContentLoaded', () => {
       updateAuthUI();
       switchTab('timeline');
       syncBootstrapFromCloudflare();
     });
 
-    // ==================== CÁC HÀM TIỆN ÍCH (TOAST, CONFIRM, FORMAT, TUỔI) ====================
     let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById('toast');
@@ -2630,9 +3347,7 @@
       msgEl.textContent = message;
       toast.classList.remove('hidden');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3000);
+      toastTimer = setTimeout(() => { toast.classList.add('hidden'); }, 3000);
     }
 
     function openConfirmModal(title, message, onConfirm) {
